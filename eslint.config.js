@@ -61,7 +61,12 @@ export default [
   },
   {
     files: ['src/**/*.jsx'],
-    rules: { 'react-refresh/only-export-components': ['error', { allowConstantExport: true }] },
+    rules: {
+      'react-refresh/only-export-components': [
+        'error',
+        { allowConstantExport: true, extraHOCs: ['createIcon'] },
+      ],
+    },
   },
   {
     files: DUMB_COMPONENT_FILES,
