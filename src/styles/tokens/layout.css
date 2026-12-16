@@ -1,0 +1,14 @@
+/*
+ * Layout tokens: container widths and the z-index scale.
+ * Use z-index with the variable shorthand, e.g. z-(--z-modal).
+ */
+@theme {
+}
+
+:root {
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}

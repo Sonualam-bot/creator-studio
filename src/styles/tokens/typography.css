@@ -1,0 +1,9 @@
+/*
+ * Font families and role-based type sizes (size + line-height pairs).
+ * Tailwind's default text scale (text-sm … text-4xl) stays available. Add a role token only when
+ * the design uses a size that isn't on the scale.
+ * STATUS: placeholder until confirmed from Figma.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}

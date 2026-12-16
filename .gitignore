@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+*.local
+
+# secrets: never commit tokens or personal MCP config
+.env
+.env.*
+!.env.example
+.mcp.json
+.claude/settings.local.json

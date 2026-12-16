@@ -1,0 +1,40 @@
+import { REQUEST_STATUS } from '@/utils/constants';
+import { ApiError } from '@/utils/errors';
+import { createAsyncActionTypes, requestState, runAsyncAction } from './asyncAction';
+
+const TYPES = createAsyncActionTypes('test/load');
+
+describe('runAsyncAction', () => {
+  it('dispatches request then success and returns data', async () => {
+    const dispatch = vi.fn();
+    const result = await runAsyncAction({ dispatch, types: TYPES, task: async () => 'data' });
+
+    expect(dispatch.mock.calls.map(([action]) => action.type)).toEqual([
+      TYPES.REQUEST,
+      TYPES.SUCCESS,
+    ]);
+    expect(result).toEqual({ ok: true, data: 'data' });
+  });
+
+  it('dispatches failure with a normalised error payload', async () => {
+    const dispatch = vi.fn();
+    const task = async () => {
+      throw new ApiError({ code: 'BAD', message: 'Bad thing' });
+    };
+    const result = await runAsyncAction({ dispatch, types: TYPES, task });
+
+    expect(dispatch).toHaveBeenLastCalledWith({
+      type: TYPES.FAILURE,
+      payload: { code: 'BAD', message: 'Bad thing' },
+      meta: undefined,
+    });
+    expect(result).toEqual({ ok: false, error: { code: 'BAD', message: 'Bad thing' } });
+  });
+});
+
+describe('requestState', () => {
+  it('builds each lifecycle shape', () => {
+    expect(requestState.loading()).toEqual({ status: REQUEST_STATUS.LOADING, error: null });
+    expect(requestState.failed('e')).toEqual({ status: REQUEST_STATUS.FAILED, error: 'e' });
+  });
+});

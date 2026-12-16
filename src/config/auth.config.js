@@ -1,0 +1,9 @@
+export const AUTH_METHODS = Object.freeze({ EMAIL: 'email', PHONE: 'phone' });
+
+export const AUTH_CONFIG = Object.freeze({
+  DEFAULT_METHOD: AUTH_METHODS.EMAIL,
+  OTP_LENGTH: 6,
+  OTP_RESEND_COOLDOWN_SECONDS: 30,
+  RESET_LINK_RESEND_COOLDOWN_SECONDS: 60,
+  DEFAULT_COUNTRY_CODE: '+91',
+});
