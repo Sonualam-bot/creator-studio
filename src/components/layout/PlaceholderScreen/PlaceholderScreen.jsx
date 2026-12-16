@@ -5,9 +5,10 @@ import { cn } from '@/utils/cn';
  * @param {object} props
  * @param {string} props.title
  * @param {string} [props.frameCode] Figma frame code from design/FRAMES.md, e.g. "3a"
+ * @param {import('react').ReactNode} [props.action]
  * @param {string} [props.className]
  */
-export function PlaceholderScreen({ title, frameCode, className }) {
+export function PlaceholderScreen({ title, frameCode, action, className }) {
   return (
     <main
       className={cn('flex min-h-dvh flex-col items-center justify-center gap-2 p-8', className)}
@@ -19,6 +20,7 @@ export function PlaceholderScreen({ title, frameCode, className }) {
       )}
       <h1 className="text-2xl font-semibold">{title}</h1>
       <p className="text-sm text-content-muted">Not implemented yet</p>
+      {action && <div className="mt-4">{action}</div>}
     </main>
   );
 }
