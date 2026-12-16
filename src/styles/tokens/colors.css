@@ -6,59 +6,76 @@
  * Layer 2, semantic (@theme inline, --color-*): role-based names that generate utilities
  *   such as bg-primary, text-content, border-stroke.
  *
- * STATUS: placeholder values. Replace from Figma properties-panel values or design/screens/*.png.
+ * Source: pixel-sampled from design/screens (auth frames 3a–3e) on 2026-12-16.
+ * Confirm against Figma's properties panel when possible.
  */
 
 :root {
   --palette-white: #ffffff;
   --palette-black: #000000;
 
-  --palette-neutral-50: #f8f8f8;
-  --palette-neutral-100: #f1f1f1;
-  --palette-neutral-200: #e4e4e4;
-  --palette-neutral-400: #a3a3a3;
-  --palette-neutral-600: #5c5c5c;
-  --palette-neutral-800: #262626;
-  --palette-neutral-900: #111111;
+  /* Ink: cool near-black greys used for text and primary actions */
+  --palette-ink-950: #18171d;
+  --palette-ink-800: #353241;
+  --palette-ink-600: #5f5f69;
+  --palette-ink-500: #6c6c77;
+  --palette-ink-400: #a6a6ad;
 
-  --palette-brand-500: #2e9260;
-  --palette-brand-600: #12633a;
+  /* Greys: strokes and disabled surfaces */
+  --palette-grey-300: #e2e0e6;
+  --palette-grey-250: #e5e5e8;
+  --palette-grey-200: #eeedef;
+  --palette-grey-100: #f7f7f7;
 
-  --palette-red-50: #fdecec;
-  --palette-red-600: #d92d20;
+  /* Stone: warm off-whites (identifier chip, secondary buttons) */
+  --palette-stone-200: #f1f0ec;
+  --palette-stone-50: #fafaf8;
+
+  /* Status */
+  --palette-red-600: #db332e;
+  --palette-red-50: #fdeceb;
+  --palette-green-700: #12633a;
+  --palette-green-500: #2e9260;
   --palette-green-50: #e9f7ef;
-  --palette-green-600: #12633a;
-  --palette-amber-50: #fef6e7;
   --palette-amber-600: #b54708;
+  --palette-amber-50: #fef6e7;
+
+  /* Shadow tints (used by shadows.css) */
+  --palette-shadow-soft: rgb(24 23 29 / 0.06);
+  --palette-shadow-strong: rgb(24 23 29 / 0.12);
 }
 
 @theme inline {
   /* Disable Tailwind's default palette: only the tokens below exist. */
   --color-*: initial;
 
-  --color-primary: var(--palette-neutral-900);
-  --color-primary-hover: var(--palette-neutral-800);
+  --color-primary: var(--palette-ink-950);
+  --color-primary-hover: var(--palette-ink-800);
   --color-on-primary: var(--palette-white);
-  --color-accent: var(--palette-brand-500);
+  --color-disabled: var(--palette-grey-250);
+  --color-on-disabled: var(--palette-ink-400);
+  --color-accent: var(--palette-green-500);
 
   --color-surface: var(--palette-white);
-  --color-surface-muted: var(--palette-neutral-50);
-  --color-surface-sunken: var(--palette-neutral-100);
-  --color-surface-inverse: var(--palette-neutral-900);
+  --color-surface-muted: var(--palette-stone-50);
+  --color-surface-sunken: var(--palette-stone-200);
+  --color-surface-backdrop: var(--palette-grey-100);
+  --color-surface-inverse: var(--palette-ink-950);
   --color-overlay: color-mix(in srgb, var(--palette-black) 50%, transparent);
 
-  --color-content: var(--palette-neutral-900);
-  --color-content-muted: var(--palette-neutral-600);
-  --color-content-subtle: var(--palette-neutral-400);
+  --color-content-strong: var(--palette-ink-950);
+  --color-content: var(--palette-ink-800);
+  --color-content-muted: var(--palette-ink-600);
+  --color-content-subtle: var(--palette-ink-500);
   --color-content-inverse: var(--palette-white);
 
-  --color-stroke: var(--palette-neutral-200);
-  --color-stroke-strong: var(--palette-neutral-400);
-  --color-focus: var(--palette-brand-500);
+  --color-stroke: var(--palette-grey-300);
+  --color-stroke-subtle: var(--palette-grey-200);
+  --color-focus: var(--palette-ink-600);
 
   --color-danger: var(--palette-red-600);
   --color-danger-surface: var(--palette-red-50);
-  --color-success: var(--palette-green-600);
+  --color-success: var(--palette-green-700);
   --color-success-surface: var(--palette-green-50);
   --color-warning: var(--palette-amber-600);
   --color-warning-surface: var(--palette-amber-50);

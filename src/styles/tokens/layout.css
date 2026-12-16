@@ -3,6 +3,8 @@
  * Use z-index with the variable shorthand, e.g. z-(--z-modal).
  */
 @theme {
+  /* Auth modal card width: 560px in frames 3a–3e */
+  --container-auth-card: 35rem;
 }
 
 :root {

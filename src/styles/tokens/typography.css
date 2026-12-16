@@ -1,9 +1,13 @@
 /*
  * Font families and role-based type sizes (size + line-height pairs).
- * Tailwind's default text scale (text-sm … text-4xl) stays available. Add a role token only when
- * the design uses a size that isn't on the scale.
- * STATUS: placeholder until confirmed from Figma.
+ * Tailwind's default scale (text-xs, text-sm, text-xl…) stays available. Role tokens exist only
+ * where the design is off-scale.
+ * Font family: Geist (confirmed from Figma). Labels use SemiBold 600 (Figma "Label" style).
  */
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* 15px body copy: labels, inputs, buttons, subtitles (estimated from screenshot 1-1527) */
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
 }
