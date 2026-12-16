@@ -6,3 +6,11 @@ export const COMMON_ERRORS = Object.freeze({
   UNAUTHORIZED: 'UNAUTHORIZED',
   NOT_FOUND: 'NOT_FOUND',
 });
+
+/** Error codes returned by the auth service (mock and http adapters). */
+export const AUTH_ERRORS = Object.freeze({
+  INCORRECT_PASSWORD: 'INCORRECT_PASSWORD',
+  INCORRECT_OTP: 'INCORRECT_OTP',
+  ACCOUNT_EXISTS: 'ACCOUNT_EXISTS',
+  ACCOUNT_NOT_FOUND: 'ACCOUNT_NOT_FOUND',
+});

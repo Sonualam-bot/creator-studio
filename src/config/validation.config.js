@@ -5,7 +5,7 @@ export const VALIDATION_CONFIG = Object.freeze({
   PHONE: Object.freeze({ MIN_DIGITS: 10, MAX_DIGITS: 15 }),
   PASSWORD: Object.freeze({
     MIN_LENGTH: 8,
-    REQUIRE_UPPERCASE: true,
+    REQUIRE_UPPERCASE: false,
     REQUIRE_NUMBER: true,
     REQUIRE_SYMBOL: true,
   }),

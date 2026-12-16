@@ -46,3 +46,37 @@ export async function runAsyncAction({ dispatch, types, task, meta }) {
     return { ok: false, error: payload };
   }
 }
+
+const PHASE_BY_SUFFIX = Object.freeze({
+  request: requestState.loading,
+  success: requestState.succeeded,
+  failure: (action) => requestState.failed(action.payload),
+});
+
+/**
+ * Build a reducer for the `requests` part of a feature's state from its async operations, so
+ * every feature tracks loading/success/failure the same way.
+ *
+ * @param {Record<string, {REQUEST: string, SUCCESS: string, FAILURE: string}>} operations
+ *        e.g. { signIn: createAsyncActionTypes('auth/signIn') }
+ * @returns {(requests: Record<string, object>, action: object) => Record<string, object>}
+ */
+export function createRequestsReducer(operations) {
+  const lookup = new Map();
+  Object.entries(operations).forEach(([key, types]) => {
+    lookup.set(types.REQUEST, [key, PHASE_BY_SUFFIX.request]);
+    lookup.set(types.SUCCESS, [key, PHASE_BY_SUFFIX.success]);
+    lookup.set(types.FAILURE, [key, PHASE_BY_SUFFIX.failure]);
+  });
+
+  return (requests, action) => {
+    const match = lookup.get(action.type);
+    if (!match) return requests;
+    const [key, toRequestState] = match;
+    return { ...requests, [key]: toRequestState(action) };
+  };
+}
+
+/** Initial `requests` state with one idle entry per operation. */
+export const createInitialRequests = (operations) =>
+  Object.fromEntries(Object.keys(operations).map((key) => [key, createRequestState()]));

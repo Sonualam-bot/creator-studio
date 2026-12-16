@@ -1,6 +1,12 @@
 import { REQUEST_STATUS } from '@/utils/constants';
 import { ApiError } from '@/utils/errors';
-import { createAsyncActionTypes, requestState, runAsyncAction } from './asyncAction';
+import {
+  createAsyncActionTypes,
+  createInitialRequests,
+  createRequestsReducer,
+  requestState,
+  runAsyncAction,
+} from './asyncAction';
 
 const TYPES = createAsyncActionTypes('test/load');
 
@@ -36,5 +42,22 @@ describe('requestState', () => {
   it('builds each lifecycle shape', () => {
     expect(requestState.loading()).toEqual({ status: REQUEST_STATUS.LOADING, error: null });
     expect(requestState.failed('e')).toEqual({ status: REQUEST_STATUS.FAILED, error: 'e' });
+  });
+});
+
+describe('createRequestsReducer', () => {
+  const operations = { load: TYPES };
+  const reduce = createRequestsReducer(operations);
+  const initial = createInitialRequests(operations);
+
+  it('tracks the lifecycle of each operation', () => {
+    const loading = reduce(initial, { type: TYPES.REQUEST });
+    expect(loading.load.status).toBe(REQUEST_STATUS.LOADING);
+    const failed = reduce(loading, { type: TYPES.FAILURE, payload: { code: 'X' } });
+    expect(failed.load).toEqual({ status: REQUEST_STATUS.FAILED, error: { code: 'X' } });
+  });
+
+  it('returns the same object for unrelated actions', () => {
+    expect(reduce(initial, { type: 'other' })).toBe(initial);
   });
 });

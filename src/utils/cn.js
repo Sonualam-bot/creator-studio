@@ -1,5 +1,16 @@
 import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+/**
+ * tailwind-merge must know about custom theme tokens, otherwise it can't tell a custom font size
+ * (`text-body`) from a text color (`text-on-primary`) and drops one of them.
+ * Keep these lists in sync with src/styles/tokens/*.css.
+ */
+const CUSTOM_FONT_SIZES = ['body'];
+
+const twMerge = extendTailwindMerge({
+  extend: { theme: { text: CUSTOM_FONT_SIZES } },
+});
 
 /**
  * Join conditional class names and resolve Tailwind conflicts (last one wins).

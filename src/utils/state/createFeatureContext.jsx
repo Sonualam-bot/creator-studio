@@ -20,17 +20,22 @@ import {
  * @param {string} options.name                     feature name, used in devtools and error messages
  * @param {(state: S, action: {type: string, payload?: unknown}) => S} options.reducer  pure reducer
  * @param {S} options.initialState
+ * @param {(initialState: S) => S} [options.init]  lazy initialiser, e.g. to restore a persisted session
  * @param {(api: { dispatch: Function, getState: () => S }) => Record<string, Function>} options.createActions
  *        builds the feature's action functions (sync + async) once per Provider
  */
-export function createFeatureContext({ name, reducer, initialState, createActions }) {
+export function createFeatureContext({ name, reducer, initialState, init, createActions }) {
   const StateContext = createContext(null);
   const ActionsContext = createContext(null);
   StateContext.displayName = `${name}StateContext`;
   ActionsContext.displayName = `${name}ActionsContext`;
 
   function Provider({ children, initialStateOverride }) {
-    const [state, dispatch] = useReducer(reducer, initialStateOverride ?? initialState);
+    const [state, dispatch] = useReducer(
+      reducer,
+      initialStateOverride ?? initialState,
+      initialStateOverride || !init ? undefined : init,
+    );
     const stateRef = useRef(state);
 
     useLayoutEffect(() => {
