@@ -123,6 +123,10 @@ Designer notes read from the canvas so far:
 
 ## Screenshots (replacement for API calls)
 
+> **Not committed.** The exports come from a privately shared design, so `design/screens/` is
+> git-ignored and lives only on the developer's machine. To work on a screen after cloning, export
+> its frame from Figma into this folder using the naming below.
+
 For each frame: select it in Figma, then **Export → PNG 1x** in the right panel.
 Save it as `design/screens/<node-id with ":" replaced by "-">.png`, for example `design/screens/1-1527.png`.
 To export many at once: shift-select several frames and export them in one go, then rename.
