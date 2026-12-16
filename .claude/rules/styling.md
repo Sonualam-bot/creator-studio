@@ -59,4 +59,7 @@ src/styles/
   from `layout.css`.
 - States use variants (`hover:`, `focus-visible:`, `disabled:`, `aria-invalid:`, `data-[state=open]:`),
   not JS-toggled class names where a variant can do the job.
+- Clickable things are real `<button>` or `<a href>` elements, never a `<div onClick>`. They get
+  `cursor: pointer` automatically from the base rule in `src/styles/index.css`, so don't add
+  `cursor-pointer` per component. Custom clickable roles must use `role="button"` to inherit it.
 - Visible focus rings on every interactive element (`focus-visible:ring-2 ring-focus`).

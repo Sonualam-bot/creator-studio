@@ -8,7 +8,10 @@ Fetched once through the Framelink MCP (`get_figma_data`) on 2026-12-16.
 > Visual detail per screen comes from PNG exports in `design/screens/<node-id>.png`
 > (see "Screenshots" below).
 
-Every frame is 1440 px wide (desktop-first). The base font in the annotations is Inter.
+Every frame is 1440 px wide (desktop-first). App font: **Geist** (confirmed in Figma). Labels use SemiBold 600.
+
+> **No 3d frame exists.** The numbering jumps from 3c to 3e (ACC-002/003 are also absent). The designer's
+> arrows go 3c → 3f directly, so the build follows that. This is a gap in the design, not a skipped screen.
 
 ---
 

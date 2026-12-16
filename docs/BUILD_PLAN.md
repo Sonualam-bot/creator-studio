@@ -64,13 +64,13 @@ Each phase ends with something you can demo and a commit.
 3. `utils/constants`, `config/*`, `services/apiClient` and the mock adapter
 4. AppProviders and router skeleton with a placeholder page for each route
 
-### Phase 1: UI kit (1 day)
+### Phase 1: UI kit (1 day): ✅ done (auth components)
 
 Build the dumb components from the screens: Button (variants: primary, secondary, ghost, link; states: loading, disabled),
 TextField (label, hint, error, adornments), PasswordField (strength meter), OtpInput, Tabs, Modal, Popover, Toast, Menu,
 SidePanel, Avatar. Each one is configurable through props and has a small test.
 
-### Phase 2: Auth flow (1.5 days): frames 3a → 3g
+### Phase 2: Auth flow (1.5 days): frames 3a → 3g: ✅ 3a–3e done (3f, 3g pending)
 
 1. AuthLayout: split screen with hero image
 2. 3a: email/phone toggle and identifier step (`checkAccountExists` action decides 3b vs 3c)
