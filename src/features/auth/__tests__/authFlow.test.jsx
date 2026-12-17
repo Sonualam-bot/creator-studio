@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MOCK_TRIGGERS, ROUTES, SOCIAL_PROVIDERS } from '@/config';
 import { renderApp } from '@/test/renderApp';
@@ -18,6 +18,8 @@ const user = userEvent.setup();
 const button = (name) => screen.getByRole('button', { name });
 const expectPath = (router, path) =>
   waitFor(() => expect(router.state.location.pathname).toBe(path));
+/** Browser Back. Wrapped in act so React renders the previous screen before the test goes on. */
+const goBack = (router) => act(() => router.navigate(-1));
 
 async function submitEmail(email) {
   await user.type(screen.getByLabelText(AUTH_COPY.EMAIL_LABEL), email);
@@ -133,7 +135,7 @@ describe('auth flow', () => {
     await expectPath(router, ROUTES.ONBOARDING.PROFILE);
 
     // The password step was replaced by 3f in history, so Back lands on sign-in itself.
-    await router.navigate(-1);
+    await goBack(router);
     await expectPath(router, ROUTES.AUTH.SIGN_IN);
     expect(await screen.findByLabelText(AUTH_COPY.EMAIL_LABEL)).toBeInTheDocument();
   });
@@ -141,7 +143,7 @@ describe('auth flow', () => {
   it('lets users go Back from 3f after Google or Apple and switch to another sign-in method', async () => {
     const { router } = renderApp(ROUTES.AUTH.SIGN_IN);
     const goBackToSignIn = async () => {
-      await router.navigate(-1);
+      await goBack(router);
       await expectPath(router, ROUTES.AUTH.SIGN_IN);
       await screen.findByLabelText(AUTH_COPY.EMAIL_LABEL);
     };
