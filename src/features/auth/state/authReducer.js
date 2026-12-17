@@ -42,6 +42,9 @@ export function authReducer(state, action) {
     case AUTH_ACTIONS.REQUEST_ERROR_CLEARED:
       return { ...next, requests: { ...next.requests, [action.payload]: createRequestState() } };
 
+    case AUTH_ACTIONS.SESSION_USER_UPDATED:
+      return next.session ? { ...next, session: { ...next.session, user: action.payload } } : next;
+
     case AUTH_ACTIONS.SIGNED_OUT:
       return initialAuthState;
 

@@ -7,6 +7,7 @@ export const AUTH_ACTIONS = Object.freeze({
   IDENTIFIER_CHANGED: 'auth/identifierChanged',
   REQUEST_ERROR_CLEARED: 'auth/requestErrorCleared',
   SIGNED_OUT: 'auth/signedOut',
+  SESSION_USER_UPDATED: 'auth/sessionUserUpdated',
 });
 
 /** Async operations tracked in state.requests, keyed by request name. */
@@ -84,6 +85,13 @@ export function createAuthActions({ dispatch, getState }) {
 
     signInWithProvider: (provider) =>
       runSessionOperation('providerSignIn', () => authService.signInWithProvider({ provider })),
+
+    /** Replace the signed-in user (e.g. after the profile is completed) and persist it. */
+    updateSessionUser: (user) => {
+      dispatch({ type: AUTH_ACTIONS.SESSION_USER_UPDATED, payload: user });
+      const { session } = getState();
+      if (session) sessionStore.save({ ...session, user });
+    },
 
     signOut: async () => {
       await authService.signOut();

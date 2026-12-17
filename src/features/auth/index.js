@@ -1,2 +1,2 @@
 export * from './containers';
-export { AuthProvider, useAuthActions, useAuthState } from './state';
+export { AuthProvider, selectSessionUser, useAuthActions, useAuthState } from './state';

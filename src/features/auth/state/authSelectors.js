@@ -5,6 +5,7 @@ export const selectMethod = (state) => state.method;
 export const selectIdentifier = (state) => state.identifier;
 export const selectAccountExists = (state) => state.accountExists;
 export const selectSession = (state) => state.session;
+export const selectSessionUser = (state) => state.session?.user ?? null;
 export const selectIsAuthenticated = (state) => Boolean(state.session);
 
 export const selectIsLoading = (operation) => (state) =>
