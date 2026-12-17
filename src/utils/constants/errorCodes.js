@@ -20,3 +20,11 @@ export const PROFILE_ERRORS = Object.freeze({
   USERNAME_TAKEN: 'USERNAME_TAKEN',
   UPLOAD_FAILED: 'UPLOAD_FAILED',
 });
+
+/** Error codes returned by the calls service (mock and http adapters). */
+export const CALLS_ERRORS = Object.freeze({
+  /** The request expired before it was answered. */
+  EXPIRED: 'CALL_REQUEST_EXPIRED',
+  /** Another call is already booked for that time. */
+  SLOT_TAKEN: 'CALL_SLOT_TAKEN',
+});

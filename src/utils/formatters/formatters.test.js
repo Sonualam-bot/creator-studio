@@ -1,4 +1,4 @@
-import { formatCountdown, getInitials } from '.';
+import { formatCount, formatCountdown, formatList, formatMoney, getInitials } from '.';
 
 describe('formatCountdown', () => {
   it.each([
@@ -18,5 +18,13 @@ describe('getInitials', () => {
     ['  Mary  Jane  Watson ', 'MJ'],
   ])('%s → %s', (name, expected) => {
     expect(getInitials(name)).toBe(expected);
+  });
+});
+
+describe('formatMoney, formatCount and formatList', () => {
+  it('formats whole rupees, counts and lists of names', () => {
+    expect(formatMoney(1500, 'INR')).toBe('₹1,500');
+    expect(formatCount(1000)).toBe('1,000');
+    expect(formatList(['Zomato', 'Lenskart'])).toBe('Zomato and Lenskart');
   });
 });
