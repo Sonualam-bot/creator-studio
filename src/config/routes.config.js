@@ -19,4 +19,15 @@ export const ROUTES = Object.freeze({
     AVAILABILITY: '/bookings/availability',
     CALLS: '/bookings/calls',
   }),
+  /** App sections in the sidebar that are not built yet; each shows a placeholder. */
+  APP: Object.freeze({
+    HOME: '/home',
+    MESSAGES: '/messages',
+    ANALYTICS: '/analytics',
+    BRANDS: '/brands',
+    DM_AUTOMATION: '/dm-automation',
+    SCHEDULING: '/scheduling',
+    WALLET: '/wallet',
+    LEARN: '/learn',
+  }),
 });

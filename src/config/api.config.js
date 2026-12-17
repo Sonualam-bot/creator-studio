@@ -15,6 +15,13 @@ export const API_ENDPOINTS = Object.freeze({
     UPLOAD_AVATAR: '/profile/avatar',
     SAVE: '/profile',
   }),
+  AVAILABILITY: Object.freeze({
+    LOAD: '/availability',
+    SAVE: '/availability',
+  }),
+  INBOX: Object.freeze({
+    COUNTS: '/inbox/counts',
+  }),
   WEBSITE: Object.freeze({
     SAVE_THEME: '/website/theme',
   }),
