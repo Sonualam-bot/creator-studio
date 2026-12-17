@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 import { AuthLayout } from '@/components/layout';
 import { AvailabilityProvider } from '@/features/availability';
+import { CallNotificationContainer, CallsProvider } from '@/features/calls';
 import { ProfileProvider } from '@/features/profile';
 import { AppShellContainer, ShellProvider } from '@/features/shell';
 import { WebsiteProvider } from '@/features/website';
@@ -37,11 +38,17 @@ export function WebsiteLayoutRoute() {
   );
 }
 
-/** Signed-in app pages share the sidebar shell; its Provider holds the sidebar badge counts. */
+/**
+ * Signed-in app pages share the sidebar shell; its Provider holds the sidebar badge counts.
+ * Calls live at this level too, so the call reminders (C51, C51b) show on every page.
+ */
 export function AppShellRoute() {
   return (
     <ShellProvider>
-      <AppShellContainer />
+      <CallsProvider>
+        <AppShellContainer />
+        <CallNotificationContainer />
+      </CallsProvider>
     </ShellProvider>
   );
 }

@@ -92,7 +92,9 @@ describe('availability (C5–C42)', () => {
 
     await user.click(screen.getByRole('link', { name: COPY.BACK_LABEL }));
     await expectPath(router, ROUTES.BOOKINGS.ROOT);
-    expect(await screen.findByRole('meter', { name: '1 of 2 done' })).toBeInTheDocument();
+    // With hours saved, Bookings shows the calls dashboard (C1) instead of the checklist (C0).
+    expect(await screen.findByRole('heading', { name: /Needs your response/ })).toBeInTheDocument();
+    expect(screen.queryByRole('meter')).not.toBeInTheDocument();
   });
 
   it('greys out times already in use and moves through the list by keyboard', async () => {

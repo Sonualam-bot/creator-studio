@@ -1,6 +1,9 @@
 export const BOOKINGS_HOME_COPY = Object.freeze({
   TITLE: 'Bookings',
   SUBTITLE: 'Get booked for 1:1 calls by fans and brands.',
+  LOADING: 'Loading bookings…',
+  LOAD_ERROR: 'We couldn’t load your bookings.',
+  RETRY: 'Try again',
   HERO: Object.freeze({
     KICKER: 'Bookings · 1:1 calls',
     HEADLINE: Object.freeze(['Get paid for your time,', 'and let brands come to you']),

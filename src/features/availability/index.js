@@ -1,2 +1,8 @@
 export * from './containers';
-export { AvailabilityProvider, selectIsConfigured, useAvailabilityState } from './state';
+export {
+  AvailabilityProvider,
+  selectIsConfigured,
+  selectLoadErrorCode,
+  useAvailabilityActions,
+  useAvailabilityState,
+} from './state';

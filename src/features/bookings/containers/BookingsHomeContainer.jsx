@@ -1,12 +1,17 @@
 import { useNavigate } from 'react-router';
+import { PageLoadState } from '@/components/layout';
 import { Button, BUTTON_SIZES } from '@/components/ui';
 import { CalendarIcon } from '@/components/icons';
 import { ROUTES } from '@/config';
 import {
   selectIsConfigured,
+  selectLoadErrorCode,
+  useAvailabilityActions,
   useAvailabilityLoader,
   useAvailabilityState,
 } from '@/features/availability';
+import { selectSessionUser, useAuthState } from '@/features/auth';
+import { CallsDashboardContainer } from '@/features/calls';
 import { BookingsHero, BookingsHomePage, GetStartedCard, SetupStep } from '../components';
 import { BOOKINGS_HOME_COPY as COPY, HERO_SAMPLE } from '../copy';
 
@@ -14,11 +19,30 @@ import { BOOKINGS_HOME_COPY as COPY, HERO_SAMPLE } from '../copy';
 const STEP_NUMBERS = Object.freeze({ HOURS: 1, AI_AGENT: 2 });
 const REQUIRED_STEPS = Object.keys(STEP_NUMBERS).length;
 
-/** Frame C0: Bookings home with the get-started checklist. */
+/**
+ * Bookings home: the get-started checklist (C0) until the creator has saved their hours, then
+ * the calls dashboard (C1).
+ */
 export function BookingsHomeContainer() {
   const navigate = useNavigate();
-  useAvailabilityLoader();
+  const userId = useAuthState(selectSessionUser)?.id;
+  const isLoaded = useAvailabilityLoader();
+  const loadErrorCode = useAvailabilityState(selectLoadErrorCode);
+  const { load } = useAvailabilityActions();
   const hoursDone = useAvailabilityState(selectIsConfigured);
+
+  if (!isLoaded) {
+    return (
+      <PageLoadState
+        loadingLabel={COPY.LOADING}
+        error={loadErrorCode ? COPY.LOAD_ERROR : undefined}
+        retryLabel={COPY.RETRY}
+        onRetry={() => load({ userId })}
+      />
+    );
+  }
+  if (hoursDone) return <CallsDashboardContainer />;
+
   const done = Number(hoursDone);
   const goToAvailability = () => navigate(ROUTES.BOOKINGS.AVAILABILITY);
 
