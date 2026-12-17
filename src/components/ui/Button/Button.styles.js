@@ -11,7 +11,7 @@ export const BUTTON_BASE_CLASSES =
 
 export const BUTTON_VARIANT_CLASSES = Object.freeze({
   [BUTTON_VARIANTS.PRIMARY]:
-    'rounded-md bg-primary text-on-primary hover:bg-primary-hover disabled:bg-disabled disabled:text-on-disabled',
+    'rounded-lg bg-primary text-on-primary hover:bg-primary-hover disabled:bg-disabled disabled:text-on-disabled',
   [BUTTON_VARIANTS.SECONDARY]:
     'rounded-md border border-stroke-subtle bg-surface-muted text-content hover:bg-surface-sunken disabled:text-on-disabled',
   [BUTTON_VARIANTS.LINK]:
