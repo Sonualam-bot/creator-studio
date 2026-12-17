@@ -3,6 +3,7 @@ import { ROUTES } from '@/config';
 import {
   selectIdentifier,
   selectIsAuthenticated,
+  selectIsOnboarded,
   selectPostAuthRoute,
   useAuthState,
 } from '../state';
@@ -13,11 +14,15 @@ export function RequireAuthIdentifier() {
   return identifier ? <Outlet /> : <Navigate to={ROUTES.AUTH.SIGN_IN} replace />;
 }
 
-/** Signed-in users skip the auth screens. */
+/**
+ * Onboarded users skip the auth screens. Users who signed in but haven't completed their profile
+ * can still reach them, so the browser Back button from 3f returns to sign-in (and they can switch
+ * accounts); signing in again replaces the session.
+ */
 export function RedirectIfAuthenticated() {
-  const isAuthenticated = useAuthState(selectIsAuthenticated);
+  const isOnboarded = useAuthState(selectIsOnboarded);
   const postAuthRoute = useAuthState(selectPostAuthRoute);
-  return isAuthenticated ? <Navigate to={postAuthRoute} replace /> : <Outlet />;
+  return isOnboarded ? <Navigate to={postAuthRoute} replace /> : <Outlet />;
 }
 
 /** App screens require a session. */

@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MOCK_TRIGGERS, ROUTES } from '@/config';
 import { renderApp } from '@/test/renderApp';
+import { sessionStore } from '../state/sessionStore';
 import { AUTH_COPY, AUTH_ERROR_MESSAGES } from '../copy';
 import { AUTH_ERRORS } from '@/utils/constants';
 import { VALIDATION_ERRORS } from '@/utils/validators';
@@ -119,5 +120,30 @@ describe('auth flow', () => {
   it('keeps signed-out users away from app screens', async () => {
     const { router } = renderApp(ROUTES.BOOKINGS.ROOT);
     await expectPath(router, ROUTES.AUTH.SIGN_IN);
+  });
+
+  it('lets a signed-in user with an unfinished profile go Back to sign-in', async () => {
+    const { router } = renderApp(ROUTES.AUTH.SIGN_IN);
+    await submitEmail(EXISTING_EMAIL);
+    await user.type(
+      await screen.findByLabelText(AUTH_COPY.PASSWORD_LABEL),
+      MOCK_TRIGGERS.CORRECT_PASSWORD,
+    );
+    await user.click(button(AUTH_COPY.LOG_IN));
+    await expectPath(router, ROUTES.ONBOARDING.PROFILE);
+
+    // The password step was replaced by 3f in history, so Back lands on sign-in itself.
+    await router.navigate(-1);
+    await expectPath(router, ROUTES.AUTH.SIGN_IN);
+    expect(await screen.findByLabelText(AUTH_COPY.EMAIL_LABEL)).toBeInTheDocument();
+  });
+
+  it('sends onboarded users past the sign-in screens', async () => {
+    sessionStore.save({
+      token: 't',
+      user: { id: 'u', email: EXISTING_EMAIL, profileComplete: true },
+    });
+    const { router } = renderApp(ROUTES.AUTH.SIGN_IN);
+    await expectPath(router, ROUTES.BOOKINGS.ROOT);
   });
 });

@@ -8,6 +8,9 @@ export const selectSession = (state) => state.session;
 export const selectSessionUser = (state) => state.session?.user ?? null;
 export const selectIsAuthenticated = (state) => Boolean(state.session);
 
+/** Signed in with a completed profile. Until then the user is still in the sign-up journey. */
+export const selectIsOnboarded = (state) => Boolean(state.session?.user.profileComplete);
+
 export const selectIsLoading = (operation) => (state) =>
   isRequestLoading(state.requests, operation);
 
