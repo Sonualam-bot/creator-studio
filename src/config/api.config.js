@@ -15,4 +15,7 @@ export const API_ENDPOINTS = Object.freeze({
     UPLOAD_AVATAR: '/profile/avatar',
     SAVE: '/profile',
   }),
+  WEBSITE: Object.freeze({
+    SAVE_THEME: '/website/theme',
+  }),
 });

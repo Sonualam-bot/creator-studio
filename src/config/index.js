@@ -6,3 +6,4 @@ export * from './mock.config';
 export * from './profile.config';
 export * from './routes.config';
 export * from './validation.config';
+export * from './website.config';
