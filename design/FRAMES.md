@@ -63,7 +63,7 @@ Landing ──Sign In──▶ 3a Sign in / Sign up (email) ◀──Mobile togg
 | 3f | | upload error: file too large | `1:1704` |
 | 3f | | error: photo required (Continue without photo) | `1:1680` |
 | 3f | Profile Completion, PRO-002 | after crop saved | `1:1888` |
-| 3g | Your Website (Preview + Customize) | new (stretch goal) | `1:1909` |
+| 3g | Your Website (Preview + Customize) | default (Figma name ends in "New") | `1:1909` |
 
 ---
 
