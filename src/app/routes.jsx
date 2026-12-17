@@ -13,7 +13,8 @@ import {
   VerifyOtpContainer,
 } from '@/features/auth';
 import { ProfileContainer } from '@/features/profile';
-import { AuthLayoutRoute, OnboardingLayoutRoute } from './layouts';
+import { WebsiteContainer } from '@/features/website';
+import { AuthLayoutRoute, OnboardingLayoutRoute, WebsiteLayoutRoute } from './layouts';
 
 /** Temporary screens for flows not built yet. Frame codes refer to design/FRAMES.md. */
 const placeholder = (title, frameCode) => (
@@ -62,7 +63,10 @@ export const routes = [
         element: <OnboardingLayoutRoute />,
         children: [{ path: ROUTES.ONBOARDING.PROFILE, element: <ProfileContainer /> }],
       },
-      { path: ROUTES.ONBOARDING.WEBSITE, element: placeholder('Your website', '3g') },
+      {
+        element: <WebsiteLayoutRoute />,
+        children: [{ path: ROUTES.ONBOARDING.WEBSITE, element: <WebsiteContainer /> }],
+      },
       { path: ROUTES.BOOKINGS.ROOT, element: placeholder('Bookings', 'C0') },
       { path: ROUTES.BOOKINGS.AVAILABILITY, element: placeholder('Availability & pricing', 'C5') },
       { path: ROUTES.BOOKINGS.CALLS, element: placeholder('Calls', 'C1') },

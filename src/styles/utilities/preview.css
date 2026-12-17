@@ -1,0 +1,16 @@
+/* Utilities for the creator website preview (3g). Colors come from colors.css tokens. */
+
+/* Transparent-image checkerboard used for empty highlight covers: 4px squares. */
+@utility bg-checkerboard {
+  background-image: repeating-conic-gradient(
+    var(--color-surface-chip) 0 25%,
+    var(--color-surface-backdrop) 0 50%
+  );
+  background-size: --spacing(2) --spacing(2);
+}
+
+/* Slim scrollbar drawn inside the browser frame. */
+@utility scrollbar-preview {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}

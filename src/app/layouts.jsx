@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 import { AuthLayout } from '@/components/layout';
 import { ProfileProvider } from '@/features/profile';
+import { WebsiteProvider } from '@/features/website';
 
 /** Route-level wrapper so the layout itself stays router-agnostic. */
 export function AuthLayoutRoute() {
@@ -22,5 +23,14 @@ export function OnboardingLayoutRoute() {
         <Outlet />
       </ProfileProvider>
     </AuthLayout>
+  );
+}
+
+/** Website setup (3g) is a full page with its own route-scoped Provider. */
+export function WebsiteLayoutRoute() {
+  return (
+    <WebsiteProvider>
+      <Outlet />
+    </WebsiteProvider>
   );
 }

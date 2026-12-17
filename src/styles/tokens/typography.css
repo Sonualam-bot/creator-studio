@@ -19,6 +19,10 @@
   --text-dialog-title: 1.375rem;
   --text-dialog-title--line-height: 1.75rem;
 
+  /* 11px swatch labels in the website customizer (screenshot 1-1909) */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
   /* 13px field labels and helper text on the profile screen (screenshot 1-1583) */
   --text-caption: 0.8125rem;
   --text-caption--line-height: 1rem;
@@ -28,4 +32,26 @@
    * reproduces the measured widths (3f subtitle, crop and upload-failed hints) within 1px.
    */
   --tracking-copy: 0.015em;
+}
+
+/*
+ * The creator's website font (3g). `font-site` follows the nearest [data-site-font] attribute,
+ * whose values are the SITE_FONTS ids in src/config/website.config.js. Figtree, DM Sans and
+ * Urbanist are loaded on demand by the website feature; Geist is the app font.
+ */
+@theme inline {
+  --font-site: var(--site-font, var(--font-sans));
+}
+
+[data-site-font='geist'] {
+  --site-font: var(--font-sans);
+}
+[data-site-font='figtree'] {
+  --site-font: 'Figtree Variable', var(--font-sans);
+}
+[data-site-font='dm-sans'] {
+  --site-font: 'DM Sans Variable', var(--font-sans);
+}
+[data-site-font='urbanist'] {
+  --site-font: 'Urbanist Variable', var(--font-sans);
 }

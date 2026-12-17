@@ -6,7 +6,10 @@
  * Layer 2, semantic (@theme inline, --color-*): role-based names that generate utilities
  *   such as bg-primary, text-content, border-stroke.
  *
- * Source: pixel-sampled from design/screens (frames 3a–3f) on 2026-12-16/17.
+ * Layer 3, site themes ([data-site-color]): the accent of the creator's website preview (3g),
+ *   picked by the creator. Exposed as the semantic `site-accent` color.
+ *
+ * Source: pixel-sampled from design/screens (frames 3a–3g) on 2026-12-16/17.
  * Confirm against Figma's properties panel when possible.
  */
 
@@ -34,9 +37,20 @@
   /* Violet: brand accent (Continue in PRO-002, confirmed from Figma Fill #592EFF) */
   --palette-violet-600: #592eff;
 
-  /* Stone: warm off-whites (identifier chip, secondary buttons) */
+  /* Stone: warm off-whites (identifier chip, secondary buttons) and media placeholders (3g) */
+  --palette-stone-700: #535251;
+  --palette-stone-400: #d0cecb;
   --palette-stone-200: #f1f0ec;
   --palette-stone-50: #fafaf8;
+
+  /* Website theme colors a creator can pick in 3g (Purple is violet-600) */
+  --palette-onyx-950: #000100;
+  --palette-orange-500: #ff4d00;
+  --palette-scarlet-500: #e9281f;
+
+  /* Website preview details (3g): event card gradient end, live-event dot */
+  --palette-night-900: #1f192f;
+  --palette-coral-400: #ff6666;
 
   /* Status */
   --palette-red-600: #db332e;
@@ -93,4 +107,27 @@
   --color-success-surface: var(--palette-green-50);
   --color-warning: var(--palette-amber-600);
   --color-warning-surface: var(--palette-amber-50);
+
+  /* Creator website preview (3g) */
+  --color-site-accent: var(--site-accent, var(--palette-violet-600));
+  --color-site-event-end: var(--palette-night-900);
+  --color-media-placeholder: var(--palette-stone-400);
+  --color-media-more: var(--palette-stone-700);
+  --color-live: var(--palette-coral-400);
+  --color-scrollbar-thumb: var(--palette-ink-450);
+  --color-scrollbar-track: var(--palette-grey-350);
+}
+
+/* Site theme colors. Attribute values are the SITE_COLORS ids in src/config/website.config.js. */
+[data-site-color='purple'] {
+  --site-accent: var(--palette-violet-600);
+}
+[data-site-color='charcoal'] {
+  --site-accent: var(--palette-onyx-950);
+}
+[data-site-color='orange'] {
+  --site-accent: var(--palette-orange-500);
+}
+[data-site-color='red'] {
+  --site-accent: var(--palette-scarlet-500);
 }

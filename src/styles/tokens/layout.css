@@ -7,6 +7,8 @@
   --container-auth-card: 35rem;
   /* Narrow card and dialog width: 440px in frame 3f (profile card, crop dialog) */
   --container-card-sm: 27.5rem;
+  /* Content width of the creator website shown in the 3g preview, at full size (1404px) */
+  --container-site: 87.75rem;
 }
 
 :root {
