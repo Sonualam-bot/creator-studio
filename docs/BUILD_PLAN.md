@@ -47,8 +47,10 @@ Each box is one Provider built with `createFeatureContext` (`src/utils/state`): 
 AppProviders
 ├── auth          { status, user, flow: { identifier, method: 'email'|'phone', isExistingAccount }, error }
 ├── profile       { draft: { username, displayName, avatar }, usernameCheck: { status }, uploadError }
-├── availability  { saved: WeeklySchedule, draft: WeeklySchedule, unavailableDates[], saveStatus }
-│                 # selectors: selectIsDirty (deep compare draft vs saved), selectDayHasHours
+├── shell         { navCounts }                                          # sidebar badges, AppShell routes
+├── availability  { saved, draft: { timezone, schedule, unavailableDays[], rules }, bookedCalls[], requests }
+│                 # Bookings routes only. selectors: selectChangedSection / selectIsDirty
+│                 # (draft vs saved), selectCopyTargets, selectBookedCallsIn
 ├── calls         { byId, ids, filter, selectedId, declineStatus }       # normalised
 └── notifications { queue[] }                                             # toasts + call reminders
 ```
@@ -81,15 +83,16 @@ SidePanel, Avatar. Each one is configurable through props and has a small test.
 7. Route guards: unauthenticated → `/auth`; authenticated but profile incomplete → `/onboarding/profile`
 8. 3g: Your Website, the last onboarding step after PRO-002: live preview themed by the chosen colour and font, save or skip to the dashboard ✅
 
-### Phase 3: Bookings: availability (1.5 days): C0, C5, C25–C27, C40–C42
+### Phase 3: Bookings: availability (1.5 days): C0, C5, C25–C27, C40–C42: ✅ done
 
-1. C0 first-time intro (shown when `availability.saved` is empty)
-2. C5 weekly schedule editor with tabs (Availability / Pricing)
-3. C25 add hours inline (time options generated from `bookings.config.js`: slot step, day start/end)
-4. C26/C26b copy hours to days (popover, plus "already match" state)
-5. C27 unavailable dates modal
-6. C40/C40b save → saving → toast
-7. C41/C42 unsaved-changes guard (`useBlocker` + tab-switch interception)
+0. AppShell: sidebar from `navigation.config.js`, website card, account menu with sign-out, booking link pill ✅
+1. C0 Bookings home: hero and get-started checklist; step 1 is done once availability is saved ✅
+2. C5 weekly schedule editor with tabs (Availability / Pricing; Pricing is a placeholder until its frames exist) ✅
+3. C25 add or edit hours inline (time options from `bookings.config.js`; times in use are greyed out) ✅
+4. C26/C26b copy hours to days (popover, plus "already match" state) ✅
+5. C27 unavailable dates modal (range calendar, note, booked-calls warning) ✅
+6. C40/C40b save → saving → toast ✅
+7. C41/C42 unsaved-changes guard (`useBlocker` + tab-switch interception) ✅
 
 ### Phase 4: Bookings: calls (1 day): C1, C23, C36, C32, C48–C51b
 
