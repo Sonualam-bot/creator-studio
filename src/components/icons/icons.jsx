@@ -61,3 +61,28 @@ export function AppleIcon({ className }) {
     </svg>
   );
 }
+
+export const UserIcon = createIcon(
+  'UserIcon',
+  <>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M5 20a7 7 0 0 1 14 0Z" />
+  </>,
+);
+
+export const PlusIcon = createIcon(
+  'PlusIcon',
+  <>
+    <path d="M12 5v14" />
+    <path d="M5 12h14" />
+  </>,
+);
+
+export const ImageIcon = createIcon(
+  'ImageIcon',
+  <>
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <circle cx="9" cy="9" r="2" />
+    <path d="m21 15-5-5L5 21" />
+  </>,
+);

@@ -1,22 +1,30 @@
 import { useId } from 'react';
 import { FIELD_MESSAGE_TONES, FieldMessage } from '@/components/ui/FieldMessage';
 import { cn } from '@/utils/cn';
-import { INPUT_BASE_CLASSES, INPUT_STATE_CLASSES } from './TextField.styles';
+import {
+  INPUT_BASE_CLASSES,
+  INPUT_STATE_CLASSES,
+  TEXT_FIELD_SIZE_CLASSES,
+  TEXT_FIELD_SIZES,
+} from './TextField.styles';
 
 /**
  * Labelled input with optional label action, trailing adornment, hint and error.
  * @param {object} props
  * @param {string} props.label
+ * @param {'md'|'sm'} [props.size]
  * @param {boolean} [props.hideLabel]           keep the label for screen readers only
  * @param {import('react').ReactNode} [props.labelAction]  e.g. "Use Mobile Number" toggle
  * @param {import('react').ReactNode} [props.endAdornment] e.g. password visibility button
  * @param {string} [props.hint]
  * @param {string} [props.error]
+ * @param {import('react').ReactNode} [props.children]  extra content under the message, e.g. suggestions
  * @param {import('react').Ref<HTMLInputElement>} [props.ref]
  */
 export function TextField({
   id,
   label,
+  size = TEXT_FIELD_SIZES.MD,
   hideLabel = false,
   labelAction,
   endAdornment,
@@ -25,22 +33,21 @@ export function TextField({
   className,
   inputClassName,
   ref,
+  children,
   ...inputProps
 }) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const messageId = `${inputId}-message`;
   const message = error || hint;
+  const sizeClasses = TEXT_FIELD_SIZE_CLASSES[size];
 
   return (
-    <div className={cn('flex flex-col gap-3', className)}>
+    <div className={cn('flex flex-col', sizeClasses.root, className)}>
       <div
         className={cn('flex items-center justify-between', hideLabel && !labelAction && 'sr-only')}
       >
-        <label
-          htmlFor={inputId}
-          className={cn('text-body font-semibold text-content', hideLabel && 'sr-only')}
-        >
+        <label htmlFor={inputId} className={cn(sizeClasses.label, hideLabel && 'sr-only')}>
           {label}
         </label>
         {labelAction}
@@ -69,6 +76,7 @@ export function TextField({
       >
         {message}
       </FieldMessage>
+      {children}
     </div>
   );
 }

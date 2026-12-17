@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router';
-import { Button, BUTTON_SIZES, BUTTON_VARIANTS, PasswordField } from '@/components/ui';
+import { Button, BUTTON_SIZES, BUTTON_VARIANTS, PasswordField, Form } from '@/components/ui';
 import { ROUTES } from '@/config';
 import { useField } from '@/hooks';
-import { AuthForm, AuthStepLayout, IdentifierChip, StepHeader } from '../components';
+import { AuthStepLayout, IdentifierChip, StepHeader } from '../components';
 import { AUTH_COPY, getAuthErrorMessage } from '../copy';
 import {
   getPostAuthRoute,
@@ -43,7 +43,7 @@ export function PasswordContainer({ mode }) {
       }
       header={<StepHeader title={mode.title} description={mode.subtitle} />}
     >
-      <AuthForm
+      <Form
         onSubmit={handleSubmit}
         submitLabel={mode.submitLabel}
         canSubmit={password.value !== '' && password.isValid}
@@ -73,7 +73,7 @@ export function PasswordContainer({ mode }) {
             </Button>
           )}
         </div>
-      </AuthForm>
+      </Form>
     </AuthStepLayout>
   );
 }

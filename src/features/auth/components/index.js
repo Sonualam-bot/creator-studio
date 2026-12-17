@@ -1,5 +1,4 @@
 export * from './AuthCard';
-export * from './AuthForm';
 export * from './AuthStepLayout';
 export * from './IdentifierChip';
 export * from './MethodToggle';

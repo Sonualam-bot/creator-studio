@@ -1,0 +1,53 @@
+/*
+ * Native <input type="range"> styling (zoom slider in the crop dialog, frame 3f).
+ * Browsers need vendor pseudo-elements for the track and thumb, which Tailwind utilities can't
+ * reach, so they live here as one utility. Values come from the theme, never literals.
+ */
+@utility range-input {
+  appearance: none;
+  background: transparent;
+  height: --spacing(4.5);
+
+  &::-webkit-slider-runnable-track {
+    height: --spacing(1);
+    border-radius: calc(infinity* 1px);
+    background: var(--color-stroke);
+  }
+
+  &::-moz-range-track {
+    height: --spacing(1);
+    border-radius: calc(infinity* 1px);
+    background: var(--color-stroke);
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: --spacing(4.5);
+    height: --spacing(4.5);
+    margin-top: calc((--spacing(1) - --spacing(4.5)) / 2);
+    border-radius: calc(infinity* 1px);
+    background: var(--color-surface-placeholder);
+    cursor: grab;
+  }
+
+  &::-moz-range-thumb {
+    width: --spacing(4.5);
+    height: --spacing(4.5);
+    border: 0;
+    border-radius: calc(infinity* 1px);
+    background: var(--color-surface-placeholder);
+    cursor: grab;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 --spacing(1) var(--color-stroke);
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 --spacing(1) var(--color-stroke);
+  }
+}

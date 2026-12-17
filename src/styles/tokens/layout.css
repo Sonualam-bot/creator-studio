@@ -5,6 +5,8 @@
 @theme {
   /* Auth modal card width: 560px in frames 3a–3e */
   --container-auth-card: 35rem;
+  /* Narrow card and dialog width: 440px in frame 3f (profile card, crop dialog) */
+  --container-card-sm: 27.5rem;
 }
 
 :root {

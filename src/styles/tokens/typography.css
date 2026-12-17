@@ -10,4 +10,22 @@
   /* 15px body copy: labels, inputs, buttons, subtitles (estimated from screenshot 1-1527) */
   --text-body: 0.9375rem;
   --text-body--line-height: 1.5rem;
+
+  /* 28px bold card titles: "Complete your profile" (screenshot 1-1583) */
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.25rem;
+
+  /* 22px bold dialog titles: "Crop your photo", "Upload failed" (screenshots 1-2506, 1-1728) */
+  --text-dialog-title: 1.375rem;
+  --text-dialog-title--line-height: 1.75rem;
+
+  /* 13px field labels and helper text on the profile screen (screenshot 1-1583) */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1rem;
+
+  /*
+   * Regular-weight supporting copy renders ~2% wider in the design than plain Geist; 0.015em
+   * reproduces the measured widths (3f subtitle, crop and upload-failed hints) within 1px.
+   */
+  --tracking-copy: 0.015em;
 }

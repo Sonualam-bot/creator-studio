@@ -1,6 +1,7 @@
+import { Form } from '@/components/ui';
 import { useNavigate } from 'react-router';
 import { ROUTES } from '@/config';
-import { AuthForm, AuthStepLayout, IdentifierChip, ResendPrompt, StepHeader } from '../components';
+import { AuthStepLayout, IdentifierChip, ResendPrompt, StepHeader } from '../components';
 import { AUTH_COPY } from '../copy';
 import { selectIdentifier, selectIsLoading, useAuthActions, useAuthState } from '../state';
 
@@ -42,7 +43,7 @@ export function ForgotPasswordContainer() {
       onBack={() => navigate(ROUTES.AUTH.PASSWORD)}
       header={<StepHeader title={AUTH_COPY.RESET_TITLE} description={AUTH_COPY.RESET_SUBTITLE} />}
     >
-      <AuthForm
+      <Form
         onSubmit={handleSubmit}
         submitLabel={AUTH_COPY.SEND_RESET_LINK}
         isSubmitting={isSending}
@@ -63,7 +64,7 @@ export function CheckInboxContainer() {
         <StepHeader title={AUTH_COPY.INBOX_TITLE} description={AUTH_COPY.INBOX_SUBTITLE(email)} />
       }
     >
-      <AuthForm
+      <Form
         onSubmit={() => navigate(ROUTES.AUTH.PASSWORD)}
         submitLabel={AUTH_COPY.BACK_TO_LOG_IN}
         footer={

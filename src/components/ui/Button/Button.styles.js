@@ -2,6 +2,11 @@ export const BUTTON_VARIANTS = Object.freeze({
   PRIMARY: 'primary',
   SECONDARY: 'secondary',
   LINK: 'link',
+  GHOST: 'ghost',
+  /** Brand-coloured primary, for a step that is complete and ready to continue (PRO-002). */
+  BRAND: 'brand',
+  /** Primary shown while disabled because an error blocks it (3f error frames). */
+  BLOCKED: 'blocked',
 });
 
 export const BUTTON_SIZES = Object.freeze({ MD: 'md', SM: 'sm', INLINE: 'inline' });
@@ -16,6 +21,11 @@ export const BUTTON_VARIANT_CLASSES = Object.freeze({
     'rounded-md border border-stroke-subtle bg-surface-muted text-content hover:bg-surface-sunken disabled:text-on-disabled',
   [BUTTON_VARIANTS.LINK]:
     'rounded-sm text-content-strong hover:underline disabled:text-on-disabled disabled:no-underline',
+  [BUTTON_VARIANTS.GHOST]:
+    'rounded-lg font-medium text-content-muted hover:bg-surface-sunken hover:text-content disabled:text-on-disabled',
+  [BUTTON_VARIANTS.BRAND]:
+    'rounded-lg bg-brand text-on-primary hover:bg-brand-hover disabled:bg-disabled disabled:text-on-disabled',
+  [BUTTON_VARIANTS.BLOCKED]: 'rounded-lg bg-blocked text-on-primary',
 });
 
 export const BUTTON_SIZE_CLASSES = Object.freeze({

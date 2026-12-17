@@ -11,7 +11,7 @@ import {
 
 /**
  * @param {object} props
- * @param {'primary'|'secondary'|'link'} [props.variant]
+ * @param {'primary'|'secondary'|'link'|'ghost'|'brand'|'blocked'} [props.variant]
  * @param {'md'|'sm'|'inline'} [props.size]
  * @param {boolean} [props.fullWidth]
  * @param {boolean} [props.isLoading]  disables the button and shows a spinner

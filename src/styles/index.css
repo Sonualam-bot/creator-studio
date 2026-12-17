@@ -4,6 +4,7 @@
 @import './tokens/radius.css';
 @import './tokens/shadows.css';
 @import './tokens/layout.css';
+@import './utilities/range.css';
 
 @layer base {
   html {

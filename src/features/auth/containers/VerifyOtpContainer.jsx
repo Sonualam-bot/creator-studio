@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { FIELD_MESSAGE_TONES, FieldMessage, OtpInput } from '@/components/ui';
+import { FIELD_MESSAGE_TONES, FieldMessage, OtpInput, Form } from '@/components/ui';
 import { AUTH_CONFIG, ROUTES } from '@/config';
 import { useCountdown } from '@/hooks';
 import { formatCountdown } from '@/utils/formatters';
 import { validateCode } from '@/utils/validators';
-import { AuthForm, AuthStepLayout, ResendPrompt, StepHeader } from '../components';
+import { AuthStepLayout, ResendPrompt, StepHeader } from '../components';
 import { AUTH_COPY, getAuthErrorMessage } from '../copy';
 import {
   getPostAuthRoute,
@@ -57,7 +57,7 @@ export function VerifyOtpContainer() {
         <StepHeader title={AUTH_COPY.OTP_TITLE} description={AUTH_COPY.OTP_SUBTITLE(phone)} />
       }
     >
-      <AuthForm
+      <Form
         onSubmit={handleSubmit}
         submitLabel={AUTH_COPY.VERIFY}
         canSubmit={validateCode(code, OTP_LENGTH) === null}
@@ -89,7 +89,7 @@ export function VerifyOtpContainer() {
             onResend={handleResend}
           />
         </div>
-      </AuthForm>
+      </Form>
     </AuthStepLayout>
   );
 }
