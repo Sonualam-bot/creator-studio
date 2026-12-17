@@ -12,7 +12,8 @@ import {
   SignInContainer,
   VerifyOtpContainer,
 } from '@/features/auth';
-import { AuthLayoutRoute } from './layouts';
+import { ProfileContainer } from '@/features/profile';
+import { AuthLayoutRoute, OnboardingLayoutRoute } from './layouts';
 
 /** Temporary screens for flows not built yet. Frame codes refer to design/FRAMES.md. */
 const placeholder = (title, frameCode) => (
@@ -57,7 +58,10 @@ export const routes = [
   {
     element: <RequireAuth />,
     children: [
-      { path: ROUTES.ONBOARDING.PROFILE, element: placeholder('Complete your profile', '3f') },
+      {
+        element: <OnboardingLayoutRoute />,
+        children: [{ path: ROUTES.ONBOARDING.PROFILE, element: <ProfileContainer /> }],
+      },
       { path: ROUTES.ONBOARDING.WEBSITE, element: placeholder('Your website', '3g') },
       { path: ROUTES.BOOKINGS.ROOT, element: placeholder('Bookings', 'C0') },
       { path: ROUTES.BOOKINGS.AVAILABILITY, element: placeholder('Availability & pricing', 'C5') },
