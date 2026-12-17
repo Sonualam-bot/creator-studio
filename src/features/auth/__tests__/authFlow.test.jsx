@@ -1,6 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MOCK_TRIGGERS, ROUTES } from '@/config';
+import { MOCK_TRIGGERS, ROUTES, SOCIAL_PROVIDERS } from '@/config';
 import { renderApp } from '@/test/renderApp';
 import { sessionStore } from '../state/sessionStore';
 import { AUTH_COPY, AUTH_ERROR_MESSAGES } from '../copy';
@@ -136,6 +136,35 @@ describe('auth flow', () => {
     await router.navigate(-1);
     await expectPath(router, ROUTES.AUTH.SIGN_IN);
     expect(await screen.findByLabelText(AUTH_COPY.EMAIL_LABEL)).toBeInTheDocument();
+  });
+
+  it('lets users go Back from 3f after Google or Apple and switch to another sign-in method', async () => {
+    const { router } = renderApp(ROUTES.AUTH.SIGN_IN);
+    const goBackToSignIn = async () => {
+      await router.navigate(-1);
+      await expectPath(router, ROUTES.AUTH.SIGN_IN);
+      await screen.findByLabelText(AUTH_COPY.EMAIL_LABEL);
+    };
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: AUTH_COPY.PROVIDER_LABELS[SOCIAL_PROVIDERS.APPLE],
+      }),
+    );
+    await expectPath(router, ROUTES.ONBOARDING.PROFILE);
+    await goBackToSignIn();
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: AUTH_COPY.PROVIDER_LABELS[SOCIAL_PROVIDERS.GOOGLE],
+      }),
+    );
+    await expectPath(router, ROUTES.ONBOARDING.PROFILE);
+    expect(sessionStore.load().user.email).toContain(SOCIAL_PROVIDERS.GOOGLE);
+    await goBackToSignIn();
+
+    await submitEmail(EXISTING_EMAIL);
+    await expectPath(router, ROUTES.AUTH.PASSWORD);
   });
 
   it('sends onboarded users past the sign-in screens', async () => {

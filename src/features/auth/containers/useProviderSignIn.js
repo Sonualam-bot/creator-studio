@@ -12,7 +12,8 @@ export function useProviderSignIn() {
     setLoadingProvider(provider);
     const result = await signInWithProvider(provider);
     setLoadingProvider(null);
-    if (result.ok) navigate(getPostAuthRoute(result.data), { replace: true });
+    // Push, not replace: sign-in stays in history, so Back from 3f returns here to switch accounts.
+    if (result.ok) navigate(getPostAuthRoute(result.data));
   };
 
   return { loadingProvider, signInWith };
