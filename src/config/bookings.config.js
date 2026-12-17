@@ -67,3 +67,33 @@ export const BOOKINGS_CONFIG = Object.freeze({
   /** How long the booking link pill shows "Copied". */
   COPIED_FEEDBACK_MS: 2000,
 });
+
+export const CALL_KINDS = Object.freeze({ FAN: 'fan', BRAND: 'brand' });
+export const CALL_MODES = Object.freeze({ VIDEO: 'video', VOICE: 'voice' });
+export const CALL_STATUS = Object.freeze({
+  PENDING: 'pending',
+  UPCOMING: 'upcoming',
+  DECLINED: 'declined',
+  CANCELLED: 'cancelled',
+});
+
+/** Reasons offered when declining a request (C36), in order; the first is pre-selected. */
+export const DECLINE_REASON_IDS = Object.freeze([
+  'unavailable',
+  'not-offered',
+  'fully-booked',
+  'other',
+]);
+
+export const CALLS_CONFIG = Object.freeze({
+  CURRENCY: 'INR',
+  /** "Remind me in 5 min" */
+  SNOOZE_MINUTES: 5,
+  /** How often countdowns and call phases refresh. */
+  CLOCK_TICK_MS: 15000,
+  DECLINE_MESSAGE_MAX_LENGTH: 300,
+  /** A shared booking link shows open times this far ahead (C36). */
+  BOOKING_LINK_DAYS: 30,
+  /** The "request declined" toast stays longer than others, so Undo can be reached (C32). */
+  UNDO_TOAST_MS: 6000,
+});

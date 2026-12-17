@@ -19,6 +19,13 @@ export const API_ENDPOINTS = Object.freeze({
     LOAD: '/availability',
     SAVE: '/availability',
   }),
+  CALLS: Object.freeze({
+    OVERVIEW: '/calls/overview',
+    ACCEPT: '/calls/accept',
+    DECLINE: '/calls/decline',
+    UNDO_DECLINE: '/calls/undo-decline',
+    CANCEL: '/calls/cancel',
+  }),
   INBOX: Object.freeze({
     COUNTS: '/inbox/counts',
   }),

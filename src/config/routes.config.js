@@ -18,6 +18,8 @@ export const ROUTES = Object.freeze({
     ROOT: '/bookings',
     AVAILABILITY: '/bookings/availability',
     CALLS: '/bookings/calls',
+    PAST_CALLS: '/bookings/calls/past',
+    LOBBY: '/bookings/calls/:callId/lobby',
   }),
   /** App sections in the sidebar that are not built yet; each shows a placeholder. */
   APP: Object.freeze({
@@ -31,3 +33,7 @@ export const ROUTES = Object.freeze({
     LEARN: '/learn',
   }),
 });
+
+/** "/bookings/calls/:callId/lobby" → "/bookings/calls/c1/lobby" */
+export const toCallLobbyPath = (callId) =>
+  ROUTES.BOOKINGS.LOBBY.replace(':callId', encodeURIComponent(callId));
