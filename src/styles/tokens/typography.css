@@ -19,6 +19,17 @@
   --text-dialog-title: 1.375rem;
   --text-dialog-title--line-height: 1.75rem;
 
+  /* 17px step titles on the Bookings intro checklist (screenshot 3-6382) */
+  --text-subheading: 1.0625rem;
+  --text-subheading--line-height: 1.5rem;
+
+  /* Wide-tracked uppercase kickers (Bookings intro) */
+  --tracking-kicker: 0.16em;
+
+  /* 38px hero headline on the Bookings intro (screenshot 3-6382) */
+  --text-hero: 2.375rem;
+  --text-hero--line-height: 2.875rem;
+
   /* 11px swatch labels in the website customizer (screenshot 1-1909) */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;

@@ -52,14 +52,26 @@
   --palette-night-900: #1f192f;
   --palette-coral-400: #ff6666;
 
+  /* Mist: cool off-white of the app sidebar, chips and notes (Bookings, C0–C42) */
+  --palette-mist-50: #f5f6f9;
+
+  /* Warm control borders and the warm disabled state (Bookings) */
+  --palette-stone-450: #c0bebc;
+  --palette-stone-300: #d8d5cf;
+  --palette-stone-150: #eceae7;
+  --palette-ink-350: #a09fa8;
+
   /* Status */
   --palette-red-600: #db332e;
+  --palette-red-500: #e5484d;
   --palette-red-50: #fdeceb;
   --palette-green-700: #12633a;
   --palette-green-500: #2e9260;
   --palette-green-50: #e9f7ef;
   --palette-amber-600: #b54708;
   --palette-amber-50: #fef6e7;
+  --palette-amber-700: #b06810;
+  --palette-amber-25: #fff4e5;
 
   /* Shadow tints (used by shadows.css) */
   --palette-shadow-soft: rgb(24 23 29 / 0.06);
@@ -90,15 +102,23 @@
   --color-on-placeholder: var(--palette-grey-500);
   --color-surface-chip: var(--palette-grey-150);
   --color-overlay: color-mix(in srgb, var(--palette-black) 6%, transparent);
+  /* Backdrop of the Bookings dialogs (C27, C41, C42) */
+  --color-overlay-strong: color-mix(in srgb, var(--palette-black) 40%, transparent);
+  --color-surface-subtle: var(--palette-mist-50);
 
   --color-content-strong: var(--palette-ink-950);
   --color-content: var(--palette-ink-800);
   --color-content-muted: var(--palette-ink-600);
   --color-content-subtle: var(--palette-ink-500);
   --color-content-inverse: var(--palette-white);
+  --color-content-faint: var(--palette-ink-450);
 
   --color-stroke: var(--palette-grey-300);
   --color-stroke-subtle: var(--palette-grey-200);
+  /* Time chips, unchecked checkboxes */
+  --color-stroke-control: var(--palette-stone-300);
+  /* Sidebar edge */
+  --color-stroke-strong: var(--palette-stone-450);
   --color-focus: var(--palette-ink-600);
 
   --color-danger: var(--palette-red-600);
@@ -107,6 +127,14 @@
   --color-success-surface: var(--palette-green-50);
   --color-warning: var(--palette-amber-600);
   --color-warning-surface: var(--palette-amber-50);
+  /* Booked calls inside new unavailable days (C27) */
+  --color-caution: var(--palette-amber-700);
+  --color-caution-surface: var(--palette-amber-25);
+  /* Notification count in the sidebar */
+  --color-badge: var(--palette-red-500);
+  /* Disabled toolbar action that is waiting for changes (Save availability) */
+  --color-disabled-warm: var(--palette-stone-150);
+  --color-on-disabled-warm: var(--palette-ink-350);
 
   /* Creator website preview (3g) */
   --color-site-accent: var(--site-accent, var(--palette-violet-600));
