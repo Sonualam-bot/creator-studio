@@ -27,7 +27,8 @@
   select:not(:disabled),
   input[type='checkbox']:not(:disabled),
   input[type='radio']:not(:disabled),
-  input[type='file']:not(:disabled) {
+  input[type='file']:not(:disabled),
+  label:has(> input[type='radio']:not(:disabled), > input[type='checkbox']:not(:disabled)) {
     cursor: pointer;
   }
 }

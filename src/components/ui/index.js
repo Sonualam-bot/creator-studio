@@ -7,5 +7,6 @@ export * from './ImageCropper';
 export * from './Modal';
 export * from './OtpInput';
 export * from './PasswordField';
+export * from './RadioGroup';
 export * from './Slider';
 export * from './TextField';

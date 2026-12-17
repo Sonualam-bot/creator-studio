@@ -1,3 +1,5 @@
 /* Corner radius additions. Tailwind's rounded-sm … rounded-3xl remain available. */
 @theme {
+  /* 10px: large buttons, font options and the URL pill in frame 3g (screenshot 1-1909) */
+  --radius-control: 0.625rem;
 }
