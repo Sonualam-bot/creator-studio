@@ -51,8 +51,11 @@ AppProviders
 ├── availability  { saved, draft: { timezone, schedule, unavailableDays[], rules }, bookedCalls[], requests }
 │                 # Bookings routes only. selectors: selectChangedSection / selectIsDirty
 │                 # (draft vs saved), selectCopyTargets, selectBookedCallsIn
-├── calls         { byId, ids, filter, selectedId, declineStatus }       # normalised
-└── notifications { queue[] }                                             # toasts + call reminders
+└── calls         { byId, ids, stats, agentSummary, busyCallIds, notifications, requests }
+                  # AppShell level (reminders show on every page). Normalised by id.
+                  # selectors: selectPendingRequests / selectUpcomingCalls / selectNextCall (by `now`),
+                  # selectClashingRequestCount, selectCallNotification; getCallPhase(call, now)
+                  # Open panel/dialog and the Brands|Fans tab are local UI state in the container.
 ```
 
 ## Phases
@@ -94,12 +97,16 @@ SidePanel, Avatar. Each one is configurable through props and has a small test.
 6. C40/C40b save → saving → toast ✅
 7. C41/C42 unsaved-changes guard (`useBlocker` + tab-switch interception) ✅
 
-### Phase 4: Bookings: calls (1 day): C1, C23, C36, C32, C48–C51b
+### Phase 4: Bookings: calls (1 day): C1, C23, C36, C32, C48–C51b: ✅ done
 
-1. C1 calls list (fan requests and upcoming)
-2. C23 side panel details → C36 decline modal (reason) → C32 refunded state
-3. C49 more menu, C48/C50 join states driven by `useCountdown` and config (`JOIN_WINDOW_MINUTES`)
-4. C51/C51b global notification host, mounted in AppShell
+1. C1 calls dashboard: stats, requests (Brands | Fans), upcoming, next call, AI agent summary. `/bookings`
+   shows it once hours are saved, else the C0 checklist ✅
+2. C23 side panel details → C36 decline modal (reason, note, booking link) → C32 toast with Undo.
+   Accepting declines and refunds other requests for the same slot ✅
+3. C49 ⋯ menu (details, cancel, cancel all), C48/C50 join states from `getCallPhase` and
+   `JOIN_WINDOW_MINUTES`, refreshed by `useNow` ✅
+4. C51/C51b call reminder on every signed-in page (snooze, dismiss, open lobby). Set
+   `VITE_MOCK_NEXT_CALL_IN_MINUTES` to 8 or -2 to demo these states ✅
 
 ### Phase 5: Polish (half a day)
 
