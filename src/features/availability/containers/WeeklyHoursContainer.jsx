@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react';
+import { ShieldIcon } from '@/components/icons';
+import { Note } from '@/components/ui';
 import { BOOKINGS_CONFIG, WEEK_DAYS } from '@/config';
 import { formatSlots, formatTimeRange, parseTime, suggestNextSlot } from '@/utils/time';
 import {
   AddSlotButton,
   CopyHoursPopover,
   DayRow,
-  InfoNote,
   SETTINGS_CARD_SIZES,
   SettingsCard,
   SlotEditor,
@@ -169,7 +170,9 @@ export function WeeklyHoursContainer() {
           );
         })}
       </ul>
-      <InfoNote className="mt-4.25">{COPY.NOTE}</InfoNote>
+      <Note icon={<ShieldIcon className="size-3.5" />} className="mt-4.25">
+        {COPY.NOTE}
+      </Note>
     </SettingsCard>
   );
 }

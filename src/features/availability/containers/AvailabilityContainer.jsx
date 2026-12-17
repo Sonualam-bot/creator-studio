@@ -1,12 +1,12 @@
 import { useNavigate } from 'react-router';
 import { CalendarIcon, DollarCircleIcon, GlobeIcon } from '@/components/icons';
+import { PageLoadState } from '@/components/layout';
 import { Select, Tabs, Toast } from '@/components/ui';
 import { BOOKINGS_CONFIG, ROUTES } from '@/config';
 import { selectSessionUser, useAuthState } from '@/features/auth';
 import { BookingLinkPillContainer } from '@/features/shell';
 import {
   AvailabilityColumns,
-  AvailabilityLoadState,
   AvailabilityPage,
   BarterStatus,
   PricingPanel,
@@ -64,7 +64,7 @@ export function AvailabilityContainer() {
 
   if (!isLoaded) {
     return (
-      <AvailabilityLoadState
+      <PageLoadState
         loadingLabel={COPY.LOADING}
         error={loadErrorCode ? COPY.LOAD_ERROR : undefined}
         retryLabel={COPY.RETRY}

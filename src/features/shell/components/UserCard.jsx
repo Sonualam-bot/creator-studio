@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { ChevronsUpDownIcon } from '@/components/icons';
 import { useDismiss } from '@/hooks';
-import { Avatar } from './Avatar';
+import { Avatar } from '@/components/ui';
 import { FOCUS_RING_CLASSES } from '@/components/ui';
 import { cn } from '@/utils/cn';
 

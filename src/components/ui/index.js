@@ -1,3 +1,4 @@
+export * from './Avatar';
 export * from './Button';
 export * from './Checkbox';
 export * from './Divider';
@@ -6,6 +7,7 @@ export * from './Form';
 export * from './IconButton';
 export * from './ImageCropper';
 export * from './Modal';
+export * from './Note';
 export * from './OtpInput';
 export * from './PasswordField';
 export * from './RadioGroup';

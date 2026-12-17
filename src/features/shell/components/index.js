@@ -1,4 +1,3 @@
-export * from './Avatar';
 export * from './BookingLinkPill';
 export * from './NavItem';
 export * from './Sidebar';

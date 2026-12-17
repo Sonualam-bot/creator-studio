@@ -1,5 +1,5 @@
 import { ChevronRightIcon } from '@/components/icons';
-import { Avatar } from './Avatar';
+import { Avatar } from '@/components/ui';
 import { FOCUS_RING_CLASSES } from '@/components/ui';
 import { cn } from '@/utils/cn';
 
