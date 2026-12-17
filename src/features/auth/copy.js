@@ -1,5 +1,5 @@
 import { AUTH_CONFIG, SOCIAL_PROVIDERS, VALIDATION_CONFIG } from '@/config';
-import { AUTH_ERRORS } from '@/utils/constants';
+import { AUTH_ERRORS, UI_COPY } from '@/utils/constants';
 import { VALIDATION_ERRORS } from '@/utils/validators';
 
 const { BRAND_NAME, OTP_LENGTH } = AUTH_CONFIG;
@@ -67,8 +67,6 @@ export const AUTH_ERROR_MESSAGES = Object.freeze({
   [AUTH_ERRORS.ACCOUNT_NOT_FOUND]: 'No account found for this email.',
 });
 
-export const FALLBACK_ERROR_MESSAGE = 'Something went wrong. Please try again.';
-
 /** Resolve an error code to display text; null in → null out. */
 export const getAuthErrorMessage = (code) =>
-  code ? (AUTH_ERROR_MESSAGES[code] ?? FALLBACK_ERROR_MESSAGE) : null;
+  code ? (AUTH_ERROR_MESSAGES[code] ?? UI_COPY.GENERIC_ERROR) : null;

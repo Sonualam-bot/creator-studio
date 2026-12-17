@@ -25,16 +25,13 @@ describe('runAsyncAction', () => {
   it('dispatches failure with a normalised error payload', async () => {
     const dispatch = vi.fn();
     const task = async () => {
-      throw new ApiError({ code: 'BAD', message: 'Bad thing' });
+      throw new ApiError({ code: 'BAD', message: 'Bad thing', details: { hint: 'x' } });
     };
     const result = await runAsyncAction({ dispatch, types: TYPES, task });
+    const payload = { code: 'BAD', message: 'Bad thing', details: { hint: 'x' } };
 
-    expect(dispatch).toHaveBeenLastCalledWith({
-      type: TYPES.FAILURE,
-      payload: { code: 'BAD', message: 'Bad thing' },
-      meta: undefined,
-    });
-    expect(result).toEqual({ ok: false, error: { code: 'BAD', message: 'Bad thing' } });
+    expect(dispatch).toHaveBeenLastCalledWith({ type: TYPES.FAILURE, payload, meta: undefined });
+    expect(result).toEqual({ ok: false, error: payload });
   });
 });
 

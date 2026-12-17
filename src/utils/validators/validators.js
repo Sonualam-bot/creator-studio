@@ -7,6 +7,11 @@ export const VALIDATION_ERRORS = Object.freeze({
   INVALID_PHONE: 'INVALID_PHONE',
   WEAK_PASSWORD: 'WEAK_PASSWORD',
   INCOMPLETE_CODE: 'INCOMPLETE_CODE',
+  INVALID_USERNAME: 'INVALID_USERNAME',
+  USERNAME_TOO_SHORT: 'USERNAME_TOO_SHORT',
+  TOO_LONG: 'TOO_LONG',
+  FILE_TOO_LARGE: 'FILE_TOO_LARGE',
+  UNSUPPORTED_FILE_TYPE: 'UNSUPPORTED_FILE_TYPE',
 });
 
 const UPPERCASE = /[A-Z]/;
@@ -65,3 +70,22 @@ export const composeValidators =
   (...validators) =>
   (value) =>
     validators.reduce((error, validate) => error ?? validate(value), null);
+
+export const validateMaxLength = (maxLength) => (value) =>
+  String(value).length <= maxLength ? null : VALIDATION_ERRORS.TOO_LONG;
+
+export function validateUsername(value, rules = VALIDATION_CONFIG.USERNAME) {
+  const username = String(value);
+  if (username.length < rules.MIN_LENGTH) return VALIDATION_ERRORS.USERNAME_TOO_SHORT;
+  if (username.length > rules.MAX_LENGTH) return VALIDATION_ERRORS.TOO_LONG;
+  return rules.PATTERN.test(username) ? null : VALIDATION_ERRORS.INVALID_USERNAME;
+}
+
+/**
+ * Validate an uploaded image before reading it.
+ * @param {{ type: string, size: number }} file
+ */
+export function validateImageFile(file, rules = VALIDATION_CONFIG.AVATAR) {
+  if (!rules.ACCEPTED_TYPES.includes(file.type)) return VALIDATION_ERRORS.UNSUPPORTED_FILE_TYPE;
+  return file.size <= rules.MAX_SIZE_BYTES ? null : VALIDATION_ERRORS.FILE_TOO_LARGE;
+}

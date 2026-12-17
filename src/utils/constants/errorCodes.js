@@ -14,3 +14,9 @@ export const AUTH_ERRORS = Object.freeze({
   ACCOUNT_EXISTS: 'ACCOUNT_EXISTS',
   ACCOUNT_NOT_FOUND: 'ACCOUNT_NOT_FOUND',
 });
+
+/** Error codes returned by the profile service. */
+export const PROFILE_ERRORS = Object.freeze({
+  USERNAME_TAKEN: 'USERNAME_TAKEN',
+  UPLOAD_FAILED: 'UPLOAD_FAILED',
+});

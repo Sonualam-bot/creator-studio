@@ -4,8 +4,10 @@ import {
   validateCode,
   validateEmail,
   validatePassword,
+  validateImageFile,
   validatePhone,
   validateRequired,
+  validateUsername,
   VALIDATION_ERRORS,
 } from '.';
 
@@ -46,5 +48,22 @@ describe('validators', () => {
     expect(validate('')).toBe(VALIDATION_ERRORS.REQUIRED);
     expect(validate('nope')).toBe(VALIDATION_ERRORS.INVALID_EMAIL);
     expect(validate('a@b.co')).toBeNull();
+  });
+
+  it('validates usernames', () => {
+    expect(validateUsername('aanya')).toBeNull();
+    expect(validateUsername('ab')).toBe(VALIDATION_ERRORS.USERNAME_TOO_SHORT);
+    expect(validateUsername('Aanya!')).toBe(VALIDATION_ERRORS.INVALID_USERNAME);
+  });
+
+  it('validates image files by type and size', () => {
+    const MB = 1024 * 1024;
+    expect(validateImageFile({ type: 'image/png', size: MB })).toBeNull();
+    expect(validateImageFile({ type: 'image/gif', size: MB })).toBe(
+      VALIDATION_ERRORS.UNSUPPORTED_FILE_TYPE,
+    );
+    expect(validateImageFile({ type: 'image/jpeg', size: 6 * MB })).toBe(
+      VALIDATION_ERRORS.FILE_TOO_LARGE,
+    );
   });
 });

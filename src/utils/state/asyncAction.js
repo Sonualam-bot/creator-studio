@@ -77,6 +77,14 @@ export function createRequestsReducer(operations) {
   };
 }
 
+/** Shared request selectors, so every feature reads loading and error state the same way. */
+export const isRequestLoading = (requests, operation) =>
+  requests[operation].status === REQUEST_STATUS.LOADING;
+
+export const getRequestErrorCode = (requests, operation) => requests[operation].error?.code ?? null;
+
+export const getRequestError = (requests, operation) => requests[operation].error;
+
 /** Initial `requests` state with one idle entry per operation. */
 export const createInitialRequests = (operations) =>
   Object.fromEntries(Object.keys(operations).map((key) => [key, createRequestState()]));

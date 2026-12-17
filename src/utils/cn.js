@@ -6,7 +6,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
  * (`text-body`) from a text color (`text-on-primary`) and drops one of them.
  * Keep these lists in sync with src/styles/tokens/*.css.
  */
-const CUSTOM_FONT_SIZES = ['body'];
+const CUSTOM_FONT_SIZES = ['body', 'title', 'caption', 'dialog-title'];
 
 const twMerge = extendTailwindMerge({
   extend: { theme: { text: CUSTOM_FONT_SIZES } },

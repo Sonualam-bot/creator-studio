@@ -16,7 +16,10 @@ export const VALIDATION_CONFIG = Object.freeze({
     AVAILABILITY_DEBOUNCE_MS: 400,
   }),
   AVATAR: Object.freeze({
+    MAX_SIZE_MB: 5,
     MAX_SIZE_BYTES: 5 * BYTES_PER_MB,
-    ACCEPTED_TYPES: Object.freeze(['image/jpeg', 'image/png', 'image/webp']),
+    /** The design asks for PNG or JPG only. */
+    ACCEPTED_TYPES: Object.freeze(['image/jpeg', 'image/png']),
   }),
+  NAME: Object.freeze({ MAX_LENGTH: 50 }),
 });
