@@ -11,6 +11,12 @@ export const BUTTON_VARIANTS = Object.freeze({
   BRAND: 'brand',
   /** Primary shown while disabled because an error blocks it (3f error frames). */
   BLOCKED: 'blocked',
+  /** Destructive or urgent primary: Decline request (C36), Join now (C50). */
+  DANGER: 'danger',
+  /** Destructive secondary: Decline in the details panel (C23). */
+  DANGER_OUTLINE: 'dangerOutline',
+  /** Light button on a dark card: Join call (C48). */
+  INVERSE: 'inverse',
 });
 
 export const BUTTON_SIZES = Object.freeze({
@@ -41,6 +47,12 @@ export const BUTTON_VARIANT_CLASSES = Object.freeze({
   [BUTTON_VARIANTS.BRAND]:
     'rounded-lg bg-brand text-on-primary hover:bg-brand-hover disabled:bg-disabled disabled:text-on-disabled',
   [BUTTON_VARIANTS.BLOCKED]: 'rounded-lg bg-blocked text-on-primary',
+  [BUTTON_VARIANTS.DANGER]:
+    'rounded-lg bg-urgent text-on-primary hover:bg-urgent-hover disabled:bg-disabled disabled:text-on-disabled',
+  [BUTTON_VARIANTS.DANGER_OUTLINE]:
+    'rounded-lg border border-urgent bg-surface text-urgent hover:bg-urgent-surface disabled:border-stroke disabled:text-on-disabled',
+  [BUTTON_VARIANTS.INVERSE]:
+    'rounded-lg bg-surface text-content-strong hover:bg-surface-sunken disabled:text-on-disabled',
 });
 
 export const BUTTON_SIZE_CLASSES = Object.freeze({

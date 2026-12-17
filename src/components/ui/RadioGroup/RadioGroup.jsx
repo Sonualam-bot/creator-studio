@@ -1,3 +1,5 @@
+import { cn } from '@/utils/cn';
+
 /**
  * Single-choice group of native radios, so arrow keys, Tab and form semantics work for free.
  * Each radio is visually hidden and comes before its option visual, so the visual can style
@@ -11,6 +13,7 @@
  * @param {(option: { id: string, label: string }) => import('react').ReactNode} props.renderOption
  * @param {string} [props.className]  layout of the options
  * @param {string} [props.optionClassName]  layout of each option
+ * @param {string} [props.legendClassName]
  */
 export function RadioGroup({
   legend,
@@ -21,10 +24,13 @@ export function RadioGroup({
   renderOption,
   className,
   optionClassName,
+  legendClassName,
 }) {
   return (
     <fieldset>
-      <legend className="text-caption font-medium text-content-muted">{legend}</legend>
+      <legend className={cn('text-caption font-medium text-content-muted', legendClassName)}>
+        {legend}
+      </legend>
       <div className={className}>
         {options.map((option) => (
           <label key={option.id} className={optionClassName}>

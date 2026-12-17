@@ -4,4 +4,5 @@ export * from './useDismiss';
 export * from './useElementWidth';
 export * from './useField';
 export * from './useFocusTrap';
+export * from './useNow';
 export * from './useTimeout';
