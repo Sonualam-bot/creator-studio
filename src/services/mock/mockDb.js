@@ -18,4 +18,10 @@ export const mockDb = Object.freeze({
     writeDb({ ...db, users: [...db.users, user] });
     return user;
   },
+  updateUser(id, patch) {
+    const db = readDb();
+    const users = db.users.map((user) => (user.id === id ? { ...user, ...patch } : user));
+    writeDb({ ...db, users });
+    return users.find((user) => user.id === id) ?? null;
+  },
 });

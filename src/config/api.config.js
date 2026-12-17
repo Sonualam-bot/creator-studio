@@ -10,4 +10,9 @@ export const API_ENDPOINTS = Object.freeze({
     PROVIDER_SIGN_IN: '/auth/provider',
     SIGN_OUT: '/auth/sign-out',
   }),
+  PROFILE: Object.freeze({
+    CHECK_USERNAME: '/profile/username-availability',
+    UPLOAD_AVATAR: '/profile/avatar',
+    SAVE: '/profile',
+  }),
 });

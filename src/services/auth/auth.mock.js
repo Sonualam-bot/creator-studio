@@ -3,15 +3,11 @@ import { AUTH_ERRORS } from '@/utils/constants';
 import { ApiError } from '@/utils/errors';
 import { mockDb } from '@/services/mock/mockDb';
 import { simulateRequest } from '@/services/mock/simulateRequest';
+import { toSessionUser } from '@/services/mock/sessionUser';
 
 const createSession = (user) => ({
   token: `mock-token-${crypto.randomUUID()}`,
-  user: {
-    id: user.id,
-    email: user.email,
-    phone: user.phone,
-    profileComplete: user.profileComplete,
-  },
+  user: toSessionUser(user),
 });
 
 const createUser = (fields) =>

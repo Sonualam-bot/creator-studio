@@ -12,6 +12,7 @@ import { authMockAdapter } from './auth.mock';
  *   requestPasswordReset({ email })              → { sentTo }
  *   signInWithProvider({ provider })             → Session
  *   signOut()                                    → { ok }
- * Session = { token, user: { id, email, phone, profileComplete } }
+ * Session = { token, user: SessionUser }
+ * SessionUser = { id, email, phone, profileComplete, firstName, lastName, username, avatarUrl }
  */
 export const authService = createService({ mock: authMockAdapter, http: authHttpAdapter });
