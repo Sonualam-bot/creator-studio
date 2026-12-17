@@ -1,6 +1,8 @@
 import { Outlet } from 'react-router';
 import { AuthLayout } from '@/components/layout';
+import { AvailabilityProvider } from '@/features/availability';
 import { ProfileProvider } from '@/features/profile';
+import { AppShellContainer, ShellProvider } from '@/features/shell';
 import { WebsiteProvider } from '@/features/website';
 
 /** Route-level wrapper so the layout itself stays router-agnostic. */
@@ -32,5 +34,26 @@ export function WebsiteLayoutRoute() {
     <WebsiteProvider>
       <Outlet />
     </WebsiteProvider>
+  );
+}
+
+/** Signed-in app pages share the sidebar shell; its Provider holds the sidebar badge counts. */
+export function AppShellRoute() {
+  return (
+    <ShellProvider>
+      <AppShellContainer />
+    </ShellProvider>
+  );
+}
+
+/**
+ * Bookings home (C0) and Availability (C5) share one availability Provider, so the checklist
+ * sees saved hours and the editor keeps its draft while the user stays in Bookings.
+ */
+export function BookingsLayoutRoute() {
+  return (
+    <AvailabilityProvider>
+      <Outlet />
+    </AvailabilityProvider>
   );
 }

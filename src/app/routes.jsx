@@ -1,4 +1,5 @@
 import { Navigate } from 'react-router';
+import { PlaceholderScreen } from '@/components/layout';
 import { AUTH_METHODS, ROUTES } from '@/config';
 import {
   CheckInboxContainer,
@@ -8,18 +9,37 @@ import {
   RedirectIfAuthenticated,
   RequireAuth,
   RequireAuthIdentifier,
-  SignedInPlaceholderContainer,
   SignInContainer,
   VerifyOtpContainer,
 } from '@/features/auth';
+import { AvailabilityContainer } from '@/features/availability';
+import { BookingsHomeContainer } from '@/features/bookings';
 import { ProfileContainer } from '@/features/profile';
 import { WebsiteContainer } from '@/features/website';
-import { AuthLayoutRoute, OnboardingLayoutRoute, WebsiteLayoutRoute } from './layouts';
+import {
+  AppShellRoute,
+  AuthLayoutRoute,
+  BookingsLayoutRoute,
+  OnboardingLayoutRoute,
+  WebsiteLayoutRoute,
+} from './layouts';
 
-/** Temporary screens for flows not built yet. Frame codes refer to design/FRAMES.md. */
+/** Temporary screens for sections not built yet. Frame codes refer to design/FRAMES.md. */
 const placeholder = (title, frameCode) => (
-  <SignedInPlaceholderContainer title={title} frameCode={frameCode} />
+  <PlaceholderScreen title={title} frameCode={frameCode} className="min-h-dvh" />
 );
+
+/** Sidebar sections outside the assignment's scope. */
+const APP_PLACEHOLDERS = [
+  [ROUTES.APP.HOME, 'Home'],
+  [ROUTES.APP.MESSAGES, 'Messages'],
+  [ROUTES.APP.ANALYTICS, 'Analytics'],
+  [ROUTES.APP.BRANDS, 'Brands & Work'],
+  [ROUTES.APP.DM_AUTOMATION, 'DM Automation'],
+  [ROUTES.APP.SCHEDULING, 'Scheduling Posts'],
+  [ROUTES.APP.WALLET, 'Wallet & Earnings'],
+  [ROUTES.APP.LEARN, 'Learn & Earn'],
+].map(([path, title]) => ({ path, element: placeholder(title) }));
 
 export const routes = [
   { path: ROUTES.HOME, element: <Navigate to={ROUTES.AUTH.SIGN_IN} replace /> },
@@ -67,9 +87,20 @@ export const routes = [
         element: <WebsiteLayoutRoute />,
         children: [{ path: ROUTES.ONBOARDING.WEBSITE, element: <WebsiteContainer /> }],
       },
-      { path: ROUTES.BOOKINGS.ROOT, element: placeholder('Bookings', 'C0') },
-      { path: ROUTES.BOOKINGS.AVAILABILITY, element: placeholder('Availability & pricing', 'C5') },
-      { path: ROUTES.BOOKINGS.CALLS, element: placeholder('Calls', 'C1') },
+      {
+        element: <AppShellRoute />,
+        children: [
+          {
+            element: <BookingsLayoutRoute />,
+            children: [
+              { path: ROUTES.BOOKINGS.ROOT, element: <BookingsHomeContainer /> },
+              { path: ROUTES.BOOKINGS.AVAILABILITY, element: <AvailabilityContainer /> },
+            ],
+          },
+          { path: ROUTES.BOOKINGS.CALLS, element: placeholder('Calls', 'C1') },
+          ...APP_PLACEHOLDERS,
+        ],
+      },
     ],
   },
 
