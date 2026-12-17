@@ -1,4 +1,4 @@
-import { formatCountdown } from '.';
+import { formatCountdown, getInitials } from '.';
 
 describe('formatCountdown', () => {
   it.each([
@@ -8,5 +8,15 @@ describe('formatCountdown', () => {
     [-5, '00:00'],
   ])('formats %i seconds as %s', (seconds, expected) => {
     expect(formatCountdown(seconds)).toBe(expected);
+  });
+});
+
+describe('getInitials', () => {
+  it.each([
+    ['Karina Dang', 'KD'],
+    ['aanya', 'A'],
+    ['  Mary  Jane  Watson ', 'MJ'],
+  ])('%s → %s', (name, expected) => {
+    expect(getInitials(name)).toBe(expected);
   });
 });

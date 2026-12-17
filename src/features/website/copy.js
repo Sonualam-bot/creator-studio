@@ -1,12 +1,12 @@
-import { PROFILE_CONFIG } from '@/config';
 import { UI_COPY } from '@/utils/constants';
+import { formatPublicUrl } from '@/utils/formatters';
 
 /** All user-facing text for website setup (frame 3g). */
 export const WEBSITE_COPY = Object.freeze({
   TITLE: 'Here’s your website',
   SUBTITLE: 'Preview and customize the look — you can always change this later.',
   PREVIEW_LABEL: 'Preview of your website',
-  SITE_URL: (username) => `${PROFILE_CONFIG.PUBLIC_URL_BASE}/${username}`,
+  SITE_URL: formatPublicUrl,
 
   CUSTOMIZE_TITLE: 'Make it yours',
   CUSTOMIZE_DESCRIPTION: 'Pick a look for your site. You can change this anytime.',
