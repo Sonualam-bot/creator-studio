@@ -73,6 +73,19 @@
   --palette-amber-700: #b06810;
   --palette-amber-25: #fff4e5;
 
+  /* Calls (C1–C51b): stat icons, trends, the dark next-call card, live and join states */
+  --palette-plum-700: #69408a;
+  --palette-green-600: #339933;
+  --palette-green-550: #1a9e58;
+  --palette-green-25: #eafaf0;
+  --palette-red-550: #d94848;
+  --palette-red-700: #be2828;
+  --palette-red-25: #ffebeb;
+  --palette-ink-900: #2e2d34;
+  --palette-ink-850: #38373e;
+  --palette-ink-300: #c8c7d0;
+  --palette-grey-75: #f5f5f5;
+
   /* Shadow tints (used by shadows.css) */
   --palette-shadow-soft: rgb(24 23 29 / 0.06);
   --palette-shadow-strong: rgb(24 23 29 / 0.12);
@@ -135,6 +148,28 @@
   /* Disabled toolbar action that is waiting for changes (Save availability) */
   --color-disabled-warm: var(--palette-stone-150);
   --color-on-disabled-warm: var(--palette-ink-350);
+
+  /* Calls (C1–C51b) */
+  --color-stat-icon: var(--palette-plum-700);
+  --color-stat-icon-surface: color-mix(in srgb, var(--palette-plum-700) 14%, var(--palette-white));
+  --color-surface-stat: var(--palette-grey-75);
+  --color-trend-up: var(--palette-green-600);
+  /* "Request declined" toast (C32) */
+  --color-positive: var(--palette-green-550);
+  /* Join window open: "Starts in 8 min" chip (C48) */
+  --color-ready: var(--palette-green-500);
+  --color-ready-surface: var(--palette-green-25);
+  /* Live calls and destructive actions: Join now, Decline request (C36, C50) */
+  --color-urgent: var(--palette-red-550);
+  --color-urgent-hover: color-mix(in srgb, var(--palette-red-550) 88%, var(--palette-black));
+  --color-urgent-surface: var(--palette-red-25);
+  --color-on-urgent-surface: var(--palette-red-700);
+  /* Raised parts of the dark next-call card */
+  --color-surface-inverse-raised: var(--palette-ink-900);
+  --color-surface-inverse-chip: var(--palette-ink-850);
+  --color-content-inverse-muted: var(--palette-ink-300);
+  /* Side panel backdrop (C23) */
+  --color-overlay-medium: color-mix(in srgb, var(--palette-black) 20%, transparent);
 
   /* Creator website preview (3g) */
   --color-site-accent: var(--site-accent, var(--palette-violet-600));

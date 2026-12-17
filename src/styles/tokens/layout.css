@@ -14,6 +14,9 @@
   /* Popovers in the availability editor: copy hours 280px, time list 190px (C26, C25) */
   --container-popover: 17.5rem;
   --container-listbox: 11.875rem;
+  /* Call details side panel, 500px (C23), and the call notification card, 358px (C51) */
+  --container-side-panel: 31.25rem;
+  --container-notification: 22.375rem;
 }
 
 :root {
