@@ -60,7 +60,8 @@ Landing ──Sign In──▶ 3a Sign in / Sign up (email) ◀──Mobile togg
 | 3f | | error: username taken | `1:2654` |
 | 3f | | crop photo (after upload) | `1:2506` |
 | 3f | | crop photo (upload failed) | `1:1728` |
-| 3f | | upload error: invalid file | `1:1704`, `1:1680` |
+| 3f | | upload error: file too large | `1:1704` |
+| 3f | | error: photo required (Continue without photo) | `1:1680` |
 | 3f | Profile Completion, PRO-002 | after crop saved | `1:1888` |
 | 3g | Your Website (Preview + Customize) | new (stretch goal) | `1:1909` |
 

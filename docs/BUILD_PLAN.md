@@ -70,14 +70,14 @@ Build the dumb components from the screens: Button (variants: primary, secondary
 TextField (label, hint, error, adornments), PasswordField (strength meter), OtpInput, Tabs, Modal, Popover, Toast, Menu,
 SidePanel, Avatar. Each one is configurable through props and has a small test.
 
-### Phase 2: Auth flow (1.5 days): frames 3a → 3g: ✅ 3a–3e done (3f, 3g pending)
+### Phase 2: Auth flow (1.5 days): frames 3a → 3g: ✅ 3a–3f done (3g pending)
 
 1. AuthLayout: split screen with hero image
 2. 3a: email/phone toggle and identifier step (`checkAccountExists` action decides 3b vs 3c)
 3. 3b: password plus incorrect-password error, then forgot password (r1/r2 with resend cooldown from config)
 4. 3c: create password with weak-password rules from `validation.config.js`
 5. 3e: OTP with resend timer and incorrect-code error
-6. 3f: profile with debounced username check (taken error), avatar upload (type/size validation → invalid file error), crop modal, then PRO-002
+6. 3f: profile with debounced username check (taken error), avatar upload (type/size validation → invalid file error), crop modal, then PRO-002 ✅
 7. Route guards: unauthenticated → `/auth`; authenticated but profile incomplete → `/onboarding/profile`
 8. 3g: only if time allows
 
