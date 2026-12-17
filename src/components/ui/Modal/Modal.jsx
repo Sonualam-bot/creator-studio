@@ -2,7 +2,12 @@ import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useFocusTrap } from '@/hooks';
 import { cn } from '@/utils/cn';
-import { MODAL_SIZE_CLASSES, MODAL_SIZES } from './Modal.styles';
+import {
+  MODAL_BACKDROP_CLASSES,
+  MODAL_BACKDROPS,
+  MODAL_SIZE_CLASSES,
+  MODAL_SIZES,
+} from './Modal.styles';
 
 /**
  * Accessible dialog rendered in a portal: aria-modal, focus trapped inside, Escape closes,
@@ -12,7 +17,8 @@ import { MODAL_SIZE_CLASSES, MODAL_SIZES } from './Modal.styles';
  * @param {() => void} props.onClose           Escape key
  * @param {string} props.labelledBy            id of the dialog title
  * @param {string} [props.describedBy]         id of the dialog description
- * @param {'sm'} [props.size]
+ * @param {'sm'|'md'} [props.size]
+ * @param {'light'|'dim'} [props.backdrop]
  * @param {unknown} [props.contentKey]        change when the content is swapped, to keep focus inside
  * @param {import('react').RefObject<HTMLElement>} [props.returnFocusRef]  focus target on close
  *        when the opener has been removed
@@ -24,6 +30,7 @@ export function Modal({
   labelledBy,
   describedBy,
   size = MODAL_SIZES.SM,
+  backdrop = MODAL_BACKDROPS.LIGHT,
   contentKey,
   returnFocusRef,
   className,
@@ -41,7 +48,13 @@ export function Modal({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-(--z-modal) flex items-center justify-center bg-overlay p-6">
+    <div
+      className={cn(
+        // my-auto on the panel centres it, yet lets a tall dialog scroll from its top edge.
+        'fixed inset-0 z-(--z-modal) flex justify-center overflow-y-auto p-6',
+        MODAL_BACKDROP_CLASSES[backdrop],
+      )}
+    >
       <div
         ref={panelRef}
         role="dialog"
@@ -51,7 +64,7 @@ export function Modal({
         tabIndex={-1}
         onKeyDown={handleKeyDown}
         className={cn(
-          'w-full rounded-2xl bg-surface shadow-card focus:outline-none',
+          'my-auto w-full rounded-2xl bg-surface shadow-card focus:outline-none',
           MODAL_SIZE_CLASSES[size],
           className,
         )}

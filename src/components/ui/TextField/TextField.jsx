@@ -19,6 +19,7 @@ import {
  * @param {string} [props.hint]
  * @param {string} [props.error]
  * @param {import('react').ReactNode} [props.children]  extra content under the message, e.g. suggestions
+ * @param {string} [props.labelClassName]
  * @param {import('react').Ref<HTMLInputElement>} [props.ref]
  */
 export function TextField({
@@ -31,6 +32,7 @@ export function TextField({
   hint,
   error,
   className,
+  labelClassName,
   inputClassName,
   ref,
   children,
@@ -47,7 +49,10 @@ export function TextField({
       <div
         className={cn('flex items-center justify-between', hideLabel && !labelAction && 'sr-only')}
       >
-        <label htmlFor={inputId} className={cn(sizeClasses.label, hideLabel && 'sr-only')}>
+        <label
+          htmlFor={inputId}
+          className={cn(sizeClasses.label, hideLabel && 'sr-only', labelClassName)}
+        >
           {label}
         </label>
         {labelAction}

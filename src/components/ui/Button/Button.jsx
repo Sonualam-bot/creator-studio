@@ -11,8 +11,8 @@ import {
 
 /**
  * @param {object} props
- * @param {'primary'|'secondary'|'link'|'ghost'|'outline'|'brand'|'blocked'} [props.variant]
- * @param {'lg'|'md'|'sm'|'inline'} [props.size]
+ * @param {'primary'|'secondary'|'link'|'ghost'|'outline'|'plain'|'brand'|'blocked'} [props.variant]
+ * @param {'lg'|'md'|'sm'|'dialog'|'xs'|'inline'} [props.size]
  * @param {boolean} [props.fullWidth]
  * @param {boolean} [props.isLoading]  disables the button and shows a spinner
  * @param {import('react').ReactNode} [props.leadingIcon]
