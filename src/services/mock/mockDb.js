@@ -1,4 +1,5 @@
-import { STORAGE_KEYS } from '@/utils/constants';
+import { COMMON_ERRORS, STORAGE_KEYS } from '@/utils/constants';
+import { ApiError } from '@/utils/errors';
 import { localStore } from '@/utils/storage';
 import { SEED_USERS } from './fixtures/users.fixture';
 
@@ -7,7 +8,11 @@ import { SEED_USERS } from './fixtures/users.fixture';
  * still exist after a reload.
  */
 const readDb = () => localStore.get(STORAGE_KEYS.MOCK_DB, { users: SEED_USERS });
-const writeDb = (db) => localStore.set(STORAGE_KEYS.MOCK_DB, db);
+/** A write the browser refused (storage full) fails the request, like a backend error would. */
+const writeDb = (db) => {
+  if (!localStore.set(STORAGE_KEYS.MOCK_DB, db))
+    throw new ApiError({ code: COMMON_ERRORS.UNKNOWN });
+};
 
 export const mockDb = Object.freeze({
   findUserBy(field, value) {

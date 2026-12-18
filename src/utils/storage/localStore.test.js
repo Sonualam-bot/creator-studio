@@ -10,6 +10,15 @@ describe('localStore', () => {
     expect(localStore.get('missing', 'fb')).toBe('fb');
   });
 
+  it('reports a failed write instead of throwing (full or blocked storage)', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Quota exceeded', 'QuotaExceededError');
+    });
+
+    expect(localStore.set('k', 1)).toBe(false);
+    setItem.mockRestore();
+  });
+
   it('removes values', () => {
     localStore.set('k', 1);
     localStore.remove('k');
