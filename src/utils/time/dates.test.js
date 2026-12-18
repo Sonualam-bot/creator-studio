@@ -6,7 +6,6 @@ import {
   formatShortRange,
   getMonthCells,
   getRangeParts,
-  rangesOverlap,
 } from './dates';
 
 describe('date helpers', () => {
@@ -31,11 +30,5 @@ describe('date helpers', () => {
     expect(formatLongRange({ start: '2026-10-20', end: '2026-10-22' })).toBe(
       'Tue, Oct 20 – Thu, Oct 22',
     );
-  });
-
-  it('detects overlapping ranges', () => {
-    const a = { start: '2026-10-15', end: '2026-10-18' };
-    expect(rangesOverlap(a, { start: '2026-10-18', end: '2026-10-20' })).toBe(true);
-    expect(rangesOverlap(a, { start: '2026-10-19', end: '2026-10-20' })).toBe(false);
   });
 });

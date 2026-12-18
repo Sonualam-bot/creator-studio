@@ -30,7 +30,6 @@ export function countDays(start, end) {
 }
 
 export const isDateInRange = (iso, range) => iso >= range.start && iso <= range.end;
-export const rangesOverlap = (a, b) => a.start <= b.end && b.start <= a.end;
 
 /** Monday = 0 … Sunday = 6 */
 const mondayIndex = (date) => (date.getDay() + DAYS_PER_WEEK - 1) % DAYS_PER_WEEK;

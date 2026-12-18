@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { PERCENT } from '@/utils/constants';
+import { KEYS, PERCENT } from '@/utils/constants';
 import { cn } from '@/utils/cn';
 import { clampOffset, getDisplaySize, VIEWPORT_UNIT } from '@/utils/image';
 
@@ -8,10 +8,10 @@ const VIEWPORT = VIEWPORT_UNIT;
 const HALF = 0.5;
 
 const ARROW_KEY_DIRECTIONS = Object.freeze({
-  ArrowLeft: Object.freeze({ x: -1, y: 0 }),
-  ArrowRight: Object.freeze({ x: 1, y: 0 }),
-  ArrowUp: Object.freeze({ x: 0, y: -1 }),
-  ArrowDown: Object.freeze({ x: 0, y: 1 }),
+  [KEYS.ARROW_LEFT]: Object.freeze({ x: -1, y: 0 }),
+  [KEYS.ARROW_RIGHT]: Object.freeze({ x: 1, y: 0 }),
+  [KEYS.ARROW_UP]: Object.freeze({ x: 0, y: -1 }),
+  [KEYS.ARROW_DOWN]: Object.freeze({ x: 0, y: 1 }),
 });
 
 const toPercent = (fraction) => `${fraction * PERCENT}%`;

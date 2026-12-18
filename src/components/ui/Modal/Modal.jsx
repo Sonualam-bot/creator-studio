@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useFocusTrap } from '@/hooks';
 import { cn } from '@/utils/cn';
+import { KEYS } from '@/utils/constants';
 import {
   MODAL_BACKDROP_CLASSES,
   MODAL_BACKDROPS,
@@ -42,7 +43,7 @@ export function Modal({
   if (!isOpen) return null;
 
   const handleKeyDown = (event) => {
-    if (event.key !== 'Escape') return;
+    if (event.key !== KEYS.ESCAPE) return;
     event.stopPropagation();
     onClose();
   };

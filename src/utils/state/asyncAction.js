@@ -83,8 +83,6 @@ export const isRequestLoading = (requests, operation) =>
 
 export const getRequestErrorCode = (requests, operation) => requests[operation].error?.code ?? null;
 
-export const getRequestError = (requests, operation) => requests[operation].error;
-
 /** Initial `requests` state with one idle entry per operation. */
 export const createInitialRequests = (operations) =>
   Object.fromEntries(Object.keys(operations).map((key) => [key, createRequestState()]));

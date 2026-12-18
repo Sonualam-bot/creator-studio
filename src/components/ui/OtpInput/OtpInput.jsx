@@ -1,10 +1,9 @@
 import { useRef } from 'react';
 import { cn } from '@/utils/cn';
-import { UI_COPY } from '@/utils/constants';
+import { KEYS, UI_COPY } from '@/utils/constants';
 import { OTP_CELL_BASE_CLASSES, OTP_CELL_STATE_CLASSES } from './OtpInput.styles';
 
 const DIGIT_PATTERN = /\D/g;
-const KEYS = Object.freeze({ BACKSPACE: 'Backspace', LEFT: 'ArrowLeft', RIGHT: 'ArrowRight' });
 
 /**
  * One-time-code input rendered as separate cells. Controlled: `value` is the full code string.
@@ -63,9 +62,9 @@ export function OtpInput({
       next[clearIndex] = '';
       onChange(next.join(''));
       focusCell(clearIndex);
-    } else if (event.key === KEYS.LEFT) {
+    } else if (event.key === KEYS.ARROW_LEFT) {
       focusCell(index - 1);
-    } else if (event.key === KEYS.RIGHT) {
+    } else if (event.key === KEYS.ARROW_RIGHT) {
       focusCell(index + 1);
     }
   };

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AlertTriangleIcon, CalendarIcon } from '@/components/icons';
 import { PageLoadState } from '@/components/layout';
-import { Button, BUTTON_VARIANTS, Tabs, Toast } from '@/components/ui';
+import { Button, BUTTON_VARIANTS, TabPanel, Tabs, Toast } from '@/components/ui';
 import { CALL_KINDS, CALLS_CONFIG, ROUTES, toCallLobbyPath } from '@/config';
 import { useNow } from '@/hooks';
 import { cn } from '@/utils/cn';
@@ -91,11 +91,7 @@ export function CallsDashboardContainer() {
             />
           }
           requests={
-            <div
-              role="tabpanel"
-              id={`${TAB_ID_PREFIX}-panel-${kind}`}
-              aria-labelledby={`${TAB_ID_PREFIX}-tab-${kind}`}
-            >
+            <TabPanel idPrefix={TAB_ID_PREFIX} activeId={kind}>
               <RequestsContainer
                 kind={kind}
                 now={now}
@@ -104,7 +100,7 @@ export function CallsDashboardContainer() {
                 onDecline={overlays.openDecline}
                 onAccept={accept}
               />
-            </div>
+            </TabPanel>
           }
           upcoming={
             <UpcomingCallsContainer

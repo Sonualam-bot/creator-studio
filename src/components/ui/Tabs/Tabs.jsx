@@ -1,14 +1,14 @@
 import { useRef } from 'react';
 import { cn } from '@/utils/cn';
 import { FOCUS_RING_CLASSES } from '../focusRing';
+import { toTabId, toTabPanelId } from './tabIds';
 import { KEYS } from '@/utils/constants';
 
 const NEXT_KEYS = Object.freeze({ [KEYS.ARROW_RIGHT]: 1, [KEYS.ARROW_LEFT]: -1 });
 
 /**
  * Segmented tab list (WAI-ARIA tabs with automatic activation: arrow keys, Home and End move
- * focus and select). The caller renders only the active panel, with
- * `id` = `${idPrefix}-panel-${tab.id}` and `aria-labelledby` = `${idPrefix}-tab-${tab.id}`.
+ * focus and select). Render the active panel with `TabPanel` and the same `idPrefix`.
  * @param {object} props
  * @param {string} props.label  accessible name of the tab list
  * @param {string} props.idPrefix
@@ -36,7 +36,7 @@ export function Tabs({ label, idPrefix, tabs, activeId, onSelect, className }) {
     const next = tabs[index];
     if (next.id === activeId) return;
     onSelect(next.id);
-    listRef.current?.querySelector(`#${CSS.escape(`${idPrefix}-tab-${next.id}`)}`)?.focus();
+    listRef.current?.querySelector(`#${CSS.escape(toTabId(idPrefix, next.id))}`)?.focus();
   };
 
   return (
@@ -52,11 +52,11 @@ export function Tabs({ label, idPrefix, tabs, activeId, onSelect, className }) {
         return (
           <button
             key={tab.id}
-            id={`${idPrefix}-tab-${tab.id}`}
+            id={toTabId(idPrefix, tab.id)}
             type="button"
             role="tab"
             aria-selected={isActive}
-            aria-controls={isActive ? `${idPrefix}-panel-${tab.id}` : undefined}
+            aria-controls={isActive ? toTabPanelId(idPrefix, tab.id) : undefined}
             tabIndex={isActive ? 0 : -1}
             onClick={() => onSelect(tab.id)}
             className={cn(

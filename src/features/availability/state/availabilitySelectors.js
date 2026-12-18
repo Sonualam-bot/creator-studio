@@ -1,5 +1,5 @@
 import { WEEK_DAYS, WORK_DAY_IDS } from '@/config';
-import { haveSameSlots, isDateInRange, rangesOverlap } from '@/utils/time';
+import { haveSameSlots, isDateInRange } from '@/utils/time';
 import { isEqual } from '@/utils/equality';
 import { getRequestErrorCode, isRequestLoading } from '@/utils/state';
 
@@ -70,7 +70,3 @@ export const selectCopyTargets = (fromDayId) => (state) => {
 /** Booked calls on days inside `range`. */
 export const selectBookedCallsIn = (range) => (state) =>
   range ? state.bookedCalls.filter((call) => isDateInRange(call.date, range)) : [];
-
-/** Unavailable ranges that overlap `range`. */
-export const selectOverlappingUnavailable = (range) => (state) =>
-  range ? state.draft.unavailableDays.filter((day) => rangesOverlap(day, range)) : [];

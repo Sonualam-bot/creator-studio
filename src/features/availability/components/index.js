@@ -9,6 +9,7 @@ export * from './RangeCalendar';
 export { RANGE_POSITIONS } from './RangeCalendar.styles';
 export * from './RuleRow';
 export * from './SaveAvailabilityButton';
+export * from './SaveErrorMessage';
 export * from './SettingsCard';
 export { SETTINGS_CARD_SIZES } from './SettingsCard.styles';
 export * from './SlotEditor';

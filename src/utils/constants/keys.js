@@ -1,6 +1,7 @@
 /** KeyboardEvent.key values used by keyboard-operable widgets. */
 export const KEYS = Object.freeze({
   ENTER: 'Enter',
+  BACKSPACE: 'Backspace',
   SPACE: ' ',
   ESCAPE: 'Escape',
   TAB: 'Tab',
