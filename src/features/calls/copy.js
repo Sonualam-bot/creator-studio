@@ -96,6 +96,8 @@ export const CALLS_COPY = Object.freeze({
     HELD: (name) =>
       `Held safely until you accept. Refunded to ${firstName(name)} automatically if you decline.`,
     BOOKED: (name) => `Refunded to ${firstName(name)} automatically if you cancel.`,
+    EXPIRED: 'Request expired',
+    EXPIRED_REFUND: (name) => `Refunded to ${firstName(name)} automatically.`,
     MESSAGE: (name) => `Message from ${firstName(name)}`,
     CANCEL: 'Cancel call',
   }),

@@ -1,6 +1,7 @@
 import { CalendarIcon, ClockIcon, WalletIcon } from '@/components/icons';
 import { Button, BUTTON_SIZES, BUTTON_VARIANTS } from '@/components/ui';
 import { CALL_STATUS } from '@/config';
+import { isOpenRequest } from '@/utils/calls';
 import { CallDetailsPanel, DetailRow, StatusChip, STATUS_CHIP_TONES } from '../components';
 import { CALLS_COPY as COPY } from '../copy';
 import {
@@ -22,7 +23,7 @@ import {
 
 /**
  * Details of one call in a side panel (C23). Requests can be answered from here; booked calls
- * can be cancelled.
+ * can be cancelled. A request that expires while the panel is open becomes read-only.
  * @param {object} props
  * @param {string|null} props.callId  open while set
  * @param {number} props.now
@@ -40,8 +41,13 @@ export function CallDetailsContainer({ callId, now, onClose, onDecline, onAccept
   if (!call) return null;
 
   const { name } = call.person;
-  const isRequest = call.status === CALL_STATUS.PENDING;
+  const isRequest = isOpenRequest(call, now);
+  const isExpired = call.status === CALL_STATUS.PENDING && !isRequest;
   const footerButton = { size: BUTTON_SIZES.SM, disabled: isBusy };
+  const formatPaymentNote = () => {
+    if (isRequest) return COPY.DETAILS.HELD(name);
+    return isExpired ? COPY.DETAILS.EXPIRED_REFUND(name) : COPY.DETAILS.BOOKED(name);
+  };
   const renderActions = () => {
     if (isRequest) {
       return (
@@ -80,12 +86,19 @@ export function CallDetailsContainer({ callId, now, onClose, onDecline, onAccept
       initials={personInitials(call)}
       memberLine={formatMemberLine(call)}
       chips={
-        isRequest && (
+        (isRequest || isExpired) && (
           <>
             <StatusChip>{formatBookingHistory(call)}</StatusChip>
-            <StatusChip tone={STATUS_CHIP_TONES.CAUTION} icon={<ClockIcon className="size-2.5" />}>
-              {formatRespondIn(call, now)}
-            </StatusChip>
+            {isRequest ? (
+              <StatusChip
+                tone={STATUS_CHIP_TONES.CAUTION}
+                icon={<ClockIcon className="size-2.5" />}
+              >
+                {formatRespondIn(call, now)}
+              </StatusChip>
+            ) : (
+              <StatusChip>{COPY.DETAILS.EXPIRED}</StatusChip>
+            )}
           </>
         )
       }
@@ -106,7 +119,7 @@ export function CallDetailsContainer({ callId, now, onClose, onDecline, onAccept
             icon={<WalletIcon className="size-3.5" />}
             label={COPY.DETAILS.PAYMENT}
             value={COPY.DETAILS.PAID(formatPrice(call))}
-            note={isRequest ? COPY.DETAILS.HELD(name) : COPY.DETAILS.BOOKED(name)}
+            note={formatPaymentNote()}
           />
         </>
       }
