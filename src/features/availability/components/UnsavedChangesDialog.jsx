@@ -11,7 +11,8 @@ import { Button, BUTTON_SIZES, BUTTON_VARIANTS, Modal, MODAL_BACKDROPS } from '@
  * @param {string} [props.error]
  * @param {() => void} props.onDiscard
  * @param {() => void} props.onSave
- * @param {() => void} props.onStay  also Escape
+ * @param {() => void} props.onStay  also Escape; ignored while saving, so a save that
+ *   finishes can't still navigate after the user chose to stay
  */
 export function UnsavedChangesDialog({
   isOpen,
@@ -25,10 +26,11 @@ export function UnsavedChangesDialog({
 }) {
   const titleId = useId();
   const bodyId = useId();
+  const stay = isSaving ? () => {} : onStay;
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onStay}
+      onClose={stay}
       labelledBy={titleId}
       describedBy={bodyId}
       backdrop={MODAL_BACKDROPS.DIM}
@@ -62,7 +64,8 @@ export function UnsavedChangesDialog({
         <Button
           variant={BUTTON_VARIANTS.LINK}
           size={BUTTON_SIZES.INLINE}
-          onClick={onStay}
+          onClick={stay}
+          disabled={isSaving}
           className="text-caption"
         >
           {copy.STAY}

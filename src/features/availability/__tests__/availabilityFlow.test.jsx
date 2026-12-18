@@ -4,14 +4,20 @@ import { ROUTES } from '@/config';
 import { sessionStore } from '@/features/auth/state/sessionStore';
 import { mockDb } from '@/services/mock/mockDb';
 import { toSessionUser } from '@/services/mock/sessionUser';
+import { BOOKINGS_HOME_COPY } from '@/features/bookings/copy';
 import { renderApp } from '@/test/renderApp';
 import { AVAILABILITY_COPY as COPY } from '../copy';
 
-/** Controls the mock backend: fail requests, or hold the next one until released. */
-const request = vi.hoisted(() => ({ fail: false, hold: null }));
+/**
+ * Controls the mock backend: fail requests, hold the next one until released, or answer a tick
+ * later (like the real latency) so the loading state renders. `count` tallies requests.
+ */
+const request = vi.hoisted(() => ({ fail: false, hold: null, delay: false, count: 0 }));
 
 vi.mock('@/services/mock/simulateRequest', () => ({
   simulateRequest: async (resolver) => {
+    request.count += 1;
+    if (request.delay) await new Promise((resolve) => setTimeout(resolve));
     if (request.hold) {
       const hold = request.hold;
       request.hold = null;
@@ -23,6 +29,8 @@ vi.mock('@/services/mock/simulateRequest', () => ({
 }));
 
 const user = userEvent.setup();
+/** Long enough for a retry loop to fire several times if the loader had one. */
+const LOOP_WAIT_MS = 50;
 const expectPath = (router, path) =>
   waitFor(() => expect(router.state.location.pathname).toBe(path));
 const saveButton = () => screen.getByRole('button', { name: COPY.SAVE });
@@ -51,6 +59,27 @@ const changeHours = () => user.click(screen.getByRole('checkbox', { name: 'Sunda
 describe('bookings home (C0)', () => {
   afterEach(() => {
     request.fail = false;
+    request.delay = false;
+  });
+
+  it('waits for Try again after a failed load instead of retrying on its own', async () => {
+    request.fail = true;
+    request.delay = true;
+    mockDb.insertUser({ id: 'creator-1', email: 'aanya@example.com', profileComplete: true });
+    sessionStore.save({
+      token: 'token',
+      user: { id: 'creator-1', email: 'aanya@example.com', profileComplete: true },
+    });
+    renderApp(ROUTES.BOOKINGS.ROOT);
+
+    const retry = await screen.findByRole('button', { name: BOOKINGS_HOME_COPY.RETRY });
+    const requestsAfterFailure = request.count;
+    await act(() => new Promise((resolve) => setTimeout(resolve, LOOP_WAIT_MS)));
+    expect(request.count).toBe(requestsAfterFailure);
+
+    request.fail = false;
+    await user.click(retry);
+    expect(await screen.findByRole('meter', { name: '0 of 2 done' })).toBeInTheDocument();
   });
 
   it('shows the checklist and opens availability', async () => {
