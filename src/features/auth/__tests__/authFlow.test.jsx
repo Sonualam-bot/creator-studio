@@ -177,4 +177,15 @@ describe('auth flow', () => {
     const { router } = renderApp(ROUTES.AUTH.SIGN_IN);
     await expectPath(router, ROUTES.BOOKINGS.ROOT);
   });
+  it.each([ROUTES.BOOKINGS.ROOT, ROUTES.ONBOARDING.WEBSITE])(
+    'sends a user with an unfinished profile from %s back to 3f',
+    async (path) => {
+      sessionStore.save({
+        token: 't',
+        user: { id: 'u', email: EXISTING_EMAIL, profileComplete: false },
+      });
+      const { router } = renderApp(path);
+      await expectPath(router, ROUTES.ONBOARDING.PROFILE);
+    },
+  );
 });

@@ -30,3 +30,9 @@ export function RequireAuth() {
   const isAuthenticated = useAuthState(selectIsAuthenticated);
   return isAuthenticated ? <Outlet /> : <Navigate to={ROUTES.AUTH.SIGN_IN} replace />;
 }
+
+/** The website step and app screens need a completed profile (3f); typing a URL can't skip it. */
+export function RequireOnboarded() {
+  const isOnboarded = useAuthState(selectIsOnboarded);
+  return isOnboarded ? <Outlet /> : <Navigate to={ROUTES.ONBOARDING.PROFILE} replace />;
+}

@@ -9,6 +9,7 @@ import {
   RedirectIfAuthenticated,
   RequireAuth,
   RequireAuthIdentifier,
+  RequireOnboarded,
   SignInContainer,
   VerifyOtpContainer,
 } from '@/features/auth';
@@ -84,23 +85,31 @@ export const routes = [
         children: [{ path: ROUTES.ONBOARDING.PROFILE, element: <ProfileContainer /> }],
       },
       {
-        element: <WebsiteLayoutRoute />,
-        children: [{ path: ROUTES.ONBOARDING.WEBSITE, element: <WebsiteContainer /> }],
-      },
-      {
-        element: <AppShellRoute />,
+        element: <RequireOnboarded />,
         children: [
           {
-            element: <BookingsLayoutRoute />,
+            element: <WebsiteLayoutRoute />,
+            children: [{ path: ROUTES.ONBOARDING.WEBSITE, element: <WebsiteContainer /> }],
+          },
+          {
+            element: <AppShellRoute />,
             children: [
-              { path: ROUTES.BOOKINGS.ROOT, element: <BookingsHomeContainer /> },
-              { path: ROUTES.BOOKINGS.AVAILABILITY, element: <AvailabilityContainer /> },
+              {
+                element: <BookingsLayoutRoute />,
+                children: [
+                  { path: ROUTES.BOOKINGS.ROOT, element: <BookingsHomeContainer /> },
+                  { path: ROUTES.BOOKINGS.AVAILABILITY, element: <AvailabilityContainer /> },
+                ],
+              },
+              {
+                path: ROUTES.BOOKINGS.CALLS,
+                element: <Navigate to={ROUTES.BOOKINGS.ROOT} replace />,
+              },
+              { path: ROUTES.BOOKINGS.PAST_CALLS, element: placeholder('Past calls') },
+              { path: ROUTES.BOOKINGS.LOBBY, element: placeholder('Call lobby') },
+              ...APP_PLACEHOLDERS,
             ],
           },
-          { path: ROUTES.BOOKINGS.CALLS, element: <Navigate to={ROUTES.BOOKINGS.ROOT} replace /> },
-          { path: ROUTES.BOOKINGS.PAST_CALLS, element: placeholder('Past calls') },
-          { path: ROUTES.BOOKINGS.LOBBY, element: placeholder('Call lobby') },
-          ...APP_PLACEHOLDERS,
         ],
       },
     ],

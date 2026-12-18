@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { ROUTES, WEBSITE_CONFIG } from '@/config';
 import { Button, BUTTON_SIZES, BUTTON_VARIANTS } from '@/components/ui';
-import { selectSessionUser, useAuthState } from '@/features/auth';
+import { selectSessionUserOrPlaceholder, useAuthState } from '@/features/auth';
 import {
   BenefitsList,
   BrowserFrame,
@@ -26,13 +26,10 @@ import {
 } from '../state';
 import { BENEFITS, getCreatorName } from './websiteViewModel';
 
-/** Placeholder while signing out, before RequireAuth redirects. */
-const SIGNED_OUT_USER = Object.freeze({ id: null, firstName: '', lastName: '', username: '' });
-
 /** Frame 3g: preview the creator's website and pick its colour and font. */
 export function WebsiteContainer() {
   const navigate = useNavigate();
-  const user = useAuthState(selectSessionUser) ?? SIGNED_OUT_USER;
+  const user = useAuthState(selectSessionUserOrPlaceholder);
   const color = useWebsiteState(selectColor);
   const font = useWebsiteState(selectFont);
   const isSaving = useWebsiteState(selectIsSaving);

@@ -93,8 +93,12 @@ export function createAuthActions({ dispatch, getState }) {
       if (session) sessionStore.save({ ...session, user });
     },
 
+    /**
+     * Signs out on this device even if the server call fails, so the button always works; the
+     * server session expires on its own.
+     */
     signOut: async () => {
-      await authService.signOut();
+      await authService.signOut().catch(() => {});
       sessionStore.clear();
       dispatch({ type: AUTH_ACTIONS.SIGNED_OUT });
     },

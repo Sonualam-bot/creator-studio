@@ -2,27 +2,18 @@ import { useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { AppShell } from '@/components/layout';
 import { ROUTES, SIDEBAR_SECTIONS } from '@/config';
-import { selectSessionUser, useAuthActions, useAuthState } from '@/features/auth';
+import { selectSessionUserOrPlaceholder, useAuthActions, useAuthState } from '@/features/auth';
 import { Sidebar, SidebarNav, UserCard, WebsiteLinkCard } from '../components';
 import { SHELL_COPY } from '../copy';
 import { selectNavCounts, useShellActions, useShellState } from '../state';
 import { renderNavIcon } from './navIcons';
 import { getActiveNavItemId, getCreatorSummary } from './shellViewModel';
 
-/** Placeholder while signing out, before RequireAuth redirects. */
-const SIGNED_OUT_USER = Object.freeze({
-  firstName: '',
-  lastName: '',
-  username: '',
-  email: '',
-  avatarUrl: null,
-});
-
 /** Signed-in app frame (sidebar from frames C0/C5) around the current page. */
 export function AppShellContainer() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const user = useAuthState(selectSessionUser) ?? SIGNED_OUT_USER;
+  const user = useAuthState(selectSessionUserOrPlaceholder);
   const { signOut } = useAuthActions();
   const navCounts = useShellState(selectNavCounts);
   const { loadCounts } = useShellActions();

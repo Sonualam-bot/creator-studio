@@ -4,7 +4,7 @@ import { PROFILE_CONFIG, ROUTES, VALIDATION_CONFIG } from '@/config';
 import { useField } from '@/hooks';
 import { PROFILE_ERRORS } from '@/utils/constants';
 import { composeValidators, validateMaxLength, validateRequired } from '@/utils/validators';
-import { selectSessionUser, useAuthActions, useAuthState } from '@/features/auth';
+import { selectSessionUserOrPlaceholder, useAuthActions, useAuthState } from '@/features/auth';
 import { AvatarPicker, CropPhotoDialog, ProfileCard, ProfileForm } from '../components';
 import { getProfileErrorMessage, PROFILE_COPY } from '../copy';
 import { selectErrorCode, selectIsLoading, useProfileActions, useProfileState } from '../state';
@@ -16,9 +16,6 @@ const validateName = composeValidators(
   validateRequired,
   validateMaxLength(VALIDATION_CONFIG.NAME.MAX_LENGTH),
 );
-
-/** Placeholder while signing out, before RequireAuth redirects; keeps the hooks below safe. */
-const SIGNED_OUT_USER = Object.freeze({ id: null, firstName: '', lastName: '' });
 
 /** Turns a useField result into TextField props. */
 const toFieldProps = (field, { label, placeholder }) => ({
@@ -33,7 +30,7 @@ const toFieldProps = (field, { label, placeholder }) => ({
 /** Frame 3f: profile completion (PRO-001/PRO-002 and their error and crop states). */
 export function ProfileContainer() {
   const navigate = useNavigate();
-  const user = useAuthState(selectSessionUser) ?? SIGNED_OUT_USER;
+  const user = useAuthState(selectSessionUserOrPlaceholder);
   const { updateSessionUser } = useAuthActions();
   const { saveProfile } = useProfileActions();
   const isSaving = useProfileState(selectIsLoading('saveProfile'));
