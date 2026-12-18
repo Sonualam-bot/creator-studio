@@ -4,6 +4,10 @@ Front end for a creator platform, built from a Figma design: the **registration 
 **Bookings flow** (availability and calls). It runs fully in the browser against a mock backend, so every
 screen and error state can be demoed without a server.
 
+**Live demo:** https://creator-studio-reactjs.vercel.app/. Best viewed on a desktop browser (the design
+is desktop-only). Each browser starts with empty mock data; the [demo guide](#demo-guide) lists the test
+inputs.
+
 **Stack:** React 19 · Vite 8 · React Router · Context API + `useReducer` · Tailwind CSS v4 · Vitest +
 React Testing Library · ESLint + Prettier. JavaScript (JSX), no TypeScript.
 
